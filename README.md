@@ -1,6 +1,6 @@
 # ExploreTarakan
 
-Panduan wisata mobile-first untuk Kota Tarakan, Kalimantan Utara. Proyek ini dibangun bertahap mengikuti `PRD.md`; tahap 1 berfokus pada fondasi aplikasi, bukan fitur wisata.
+Panduan wisata mobile-first untuk Kota Tarakan, Kalimantan Utara. Proyek ini dibangun bertahap mengikuti `PRD.md`; tahap 1 berfokus pada fondasi aplikasi, sedangkan tahap 2 menyiapkan skema database dan data seed.
 
 ## Stack
 
@@ -8,6 +8,7 @@ Panduan wisata mobile-first untuk Kota Tarakan, Kalimantan Utara. Proyek ini dib
 - Tailwind CSS v4
 - shadcn/ui (Base UI, preset Nova)
 - next-intl dengan locale `id` (default) dan `en`
+- Supabase (PostgreSQL) dengan Row Level Security
 - Font: Poppins (judul) dan Inter (isi) melalui `next/font`
 
 ## Menjalankan proyek
@@ -28,6 +29,7 @@ Perintah lain:
 npm run build     # build produksi
 npm run start     # jalankan hasil build
 npm run lint      # ESLint
+npm run seed      # masukkan supabase/seed.json ke database
 npx tsc --noEmit  # cek tipe
 ```
 
@@ -39,6 +41,11 @@ explore-tarakan/
     id.json                     # terjemahan Bahasa Indonesia
     en.json                     # terjemahan Bahasa Inggris
   public/                       # aset statis
+  supabase/
+    schema.sql                  # tabel places, articles, itineraries + RLS
+    seed.json                   # 10 tempat contoh (placeholder)
+  scripts/
+    seed.mjs                    # skrip npm run seed
   src/
     app/
       globals.css               # token Tailwind + palet mangrove/kepiting
@@ -67,7 +74,11 @@ explore-tarakan/
       navigation.ts             # Link/useRouter yang sadar locale
       request.ts                # pemuatan pesan terjemahan
     lib/
+      supabase.ts               # klien Supabase browser/server
       utils.ts                  # helper cn()
+    types/
+      place.ts                  # tipe Place dan opening hours
+      itinerary.ts              # tipe input, stop, dan hasil itinerary
     proxy.ts                    # proxy next-intl (pengganti middleware di Next 16)
   components.json               # konfigurasi shadcn/ui
   next.config.ts                # plugin next-intl + konfigurasi Next
@@ -79,4 +90,12 @@ explore-tarakan/
 - Semua teks antarmuka berasal dari `messages/id.json` dan `messages/en.json`.
 - Halaman selain beranda masih berupa placeholder; fitur destinasi, peta, kuliner, dan itinerary dikerjakan pada tahap berikutnya.
 - Palet mengikuti PRD: hijau mangrove `#1F5E3B`, hijau muda `#7BB661`, oranye kepiting `#F28C28`, krem `#FFF8EC`, dan tinta `#1B2A22`.
-- Belum ada database, peta Leaflet, atau maskot pada tahap ini.
+- UI destinasi, peta Leaflet, dan maskot belum dikerjakan pada tahap ini.
+
+## Catatan tahap 2
+
+- `supabase/schema.sql` membuat tabel `places`, `articles`, dan `itineraries` beserta Row Level Security.
+- Publik hanya bisa membaca `places` dan `articles` yang `is_published = true`; penulisan lewat service role atau dashboard Supabase.
+- `itineraries` boleh dibaca dan ditambah publik tanpa login, tanpa data pribadi.
+- `supabase/seed.json` berisi 10 tempat contoh dengan koordinat, alamat, jam buka, dan harga placeholder. Semua `is_published = false`.
+- Salin `.env.example` menjadi `.env.local`, isi kredensial Supabase, lalu jalankan `npm run seed`.
