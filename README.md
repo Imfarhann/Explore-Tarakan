@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ExploreTarakan
 
-## Getting Started
+Panduan wisata mobile-first untuk Kota Tarakan, Kalimantan Utara. Proyek ini dibangun bertahap mengikuti `PRD.md`; tahap 1 berfokus pada fondasi aplikasi, bukan fitur wisata.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 (App Router) + TypeScript
+- Tailwind CSS v4
+- shadcn/ui (Base UI, preset Nova)
+- next-intl dengan locale `id` (default) dan `en`
+- Font: Poppins (judul) dan Inter (isi) melalui `next/font`
+
+## Menjalankan proyek
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka [http://localhost:3000](http://localhost:3000). Rute akan otomatis diarahkan ke locale default:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `http://localhost:3000/id` — Bahasa Indonesia
+- `http://localhost:3000/en` — English
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Perintah lain:
 
-## Learn More
+```bash
+npm run build     # build produksi
+npm run start     # jalankan hasil build
+npm run lint      # ESLint
+npx tsc --noEmit  # cek tipe
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Struktur folder
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```text
+explore-tarakan/
+  messages/
+    id.json                     # terjemahan Bahasa Indonesia
+    en.json                     # terjemahan Bahasa Inggris
+  public/                       # aset statis
+  src/
+    app/
+      globals.css               # token Tailwind + palet mangrove/kepiting
+      [locale]/
+        layout.tsx              # root layout: font, provider i18n, navbar, footer
+        page.tsx                # beranda sementara (tahap 1)
+        destinasi/page.tsx      # placeholder tahap berikutnya
+        kuliner/page.tsx
+        peta/page.tsx
+        itinerary/page.tsx
+        sejarah-budaya/page.tsx
+        info-praktis/page.tsx
+        tentang/page.tsx
+    components/
+      layout/
+        navbar.tsx              # navbar responsif + menu mobile (Sheet)
+        footer.tsx              # footer responsif
+        brand.tsx               # logo/wordmark
+        locale-switcher.tsx     # pengalih bahasa ID/EN
+        nav-links.ts            # konfigurasi tautan navigasi
+        coming-soon.tsx         # tampilan placeholder halaman
+        button-classes.ts       # gaya tombol CTA
+      ui/                       # komponen shadcn/ui
+    i18n/
+      routing.ts                # daftar locale dan prefiks /id, /en
+      navigation.ts             # Link/useRouter yang sadar locale
+      request.ts                # pemuatan pesan terjemahan
+    lib/
+      utils.ts                  # helper cn()
+    proxy.ts                    # proxy next-intl (pengganti middleware di Next 16)
+  components.json               # konfigurasi shadcn/ui
+  next.config.ts                # plugin next-intl + konfigurasi Next
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Catatan tahap 1
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Navbar dan footer responsif mulai lebar 360px. Menu lengkap tersedia lewat tombol menu di layar kecil.
+- Semua teks antarmuka berasal dari `messages/id.json` dan `messages/en.json`.
+- Halaman selain beranda masih berupa placeholder; fitur destinasi, peta, kuliner, dan itinerary dikerjakan pada tahap berikutnya.
+- Palet mengikuti PRD: hijau mangrove `#1F5E3B`, hijau muda `#7BB661`, oranye kepiting `#F28C28`, krem `#FFF8EC`, dan tinta `#1B2A22`.
+- Belum ada database, peta Leaflet, atau maskot pada tahap ini.

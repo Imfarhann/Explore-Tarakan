@@ -1,0 +1,49 @@
+{
+  "Metadata": {
+    "title": "ExploreTarakan — Tarakan Travel Guide",
+    "description": "Find destinations, food, history, and travel itineraries in Tarakan, North Kalimantan."
+  },
+  "Nav": {
+    "brand": "ExploreTarakan",
+    "primaryLabel": "Main navigation",
+    "openMenu": "Open menu",
+    "skipToContent": "Skip to content",
+    "planTrip": "Build an Itinerary",
+    "home": "Home",
+    "destinations": "Destinations",
+    "food": "Food",
+    "map": "Map",
+    "itinerary": "Itinerary",
+    "history": "History & Culture",
+    "practical": "Practical Info",
+    "about": "About"
+  },
+  "LocaleSwitcher": {
+    "label": "Select language",
+    "languages": {
+      "id": "Bahasa Indonesia",
+      "en": "English"
+    }
+  },
+  "Footer": {
+    "description": "A lightweight travel guide to the mangroves, food, history, and islands of Tarakan.",
+    "location": "Tarakan, North Kalimantan, Indonesia",
+    "exploreTitle": "Explore",
+    "infoTitle": "Information",
+    "copyright": "© 2026 ExploreTarakan. All rights reserved.",
+    "madeIn": "Made for travellers and locals in Tarakan."
+  },
+  "Home": {
+    "badge": "Tarakan travel guide",
+    "title": "Discover Tarakan, plan your trip.",
+    "description": "Mangroves, crab cuisine, World War II history, and nearby islands — all in one place.",
+    "planCta": "Build an Itinerary",
+    "exploreCta": "Explore Destinations",
+    "location": "Tarakan, North Kalimantan"
+  },
+  "Placeholder": {
+    "badge": "Stage 1",
+    "description": "This page is still in progress and will be built in the next stage.",
+    "backHome": "Back to home"
+  }
+}

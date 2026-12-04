@@ -1,0 +1,49 @@
+{
+  "Metadata": {
+    "title": "ExploreTarakan — Panduan Wisata Tarakan",
+    "description": "Temukan destinasi, kuliner, sejarah, dan itinerary perjalanan di Tarakan, Kalimantan Utara."
+  },
+  "Nav": {
+    "brand": "ExploreTarakan",
+    "primaryLabel": "Navigasi utama",
+    "openMenu": "Buka menu",
+    "skipToContent": "Langsung ke konten",
+    "planTrip": "Buat Itinerary",
+    "home": "Beranda",
+    "destinations": "Destinasi",
+    "food": "Kuliner",
+    "map": "Peta",
+    "itinerary": "Itinerary",
+    "history": "Sejarah & Budaya",
+    "practical": "Info Praktis",
+    "about": "Tentang"
+  },
+  "LocaleSwitcher": {
+    "label": "Pilih bahasa",
+    "languages": {
+      "id": "Bahasa Indonesia",
+      "en": "English"
+    }
+  },
+  "Footer": {
+    "description": "Panduan wisata ringan untuk mengenal mangrove, kuliner, sejarah, dan pulau-pulau di Tarakan.",
+    "location": "Tarakan, Kalimantan Utara, Indonesia",
+    "exploreTitle": "Jelajahi",
+    "infoTitle": "Informasi",
+    "copyright": "© 2026 ExploreTarakan. Semua hak dilindungi.",
+    "madeIn": "Dibuat untuk wisatawan dan warga Tarakan."
+  },
+  "Home": {
+    "badge": "Panduan wisata Tarakan",
+    "title": "Kenali Tarakan, susun perjalananmu.",
+    "description": "Mangrove, kuliner kepiting, sejarah Perang Dunia II, dan pulau-pulau sekitar — semuanya dalam satu tempat.",
+    "planCta": "Buat Itinerary",
+    "exploreCta": "Jelajahi Destinasi",
+    "location": "Tarakan, Kalimantan Utara"
+  },
+  "Placeholder": {
+    "badge": "Tahap 1",
+    "description": "Halaman ini masih dalam pengerjaan dan akan dibangun pada tahap berikutnya.",
+    "backHome": "Kembali ke beranda"
+  }
+}
