@@ -18,6 +18,20 @@ import { ctaClasses } from "./button-classes";
 import { LocaleSwitcher } from "./locale-switcher";
 import { navItems, primaryNavItems } from "./nav-links";
 
+export function NavbarFallback() {
+  return (
+    <header className="sticky top-0 z-40 w-full border-b border-border/70 bg-cream/90 backdrop-blur supports-[backdrop-filter]:bg-cream/80">
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+        <Brand />
+        <span
+          aria-hidden="true"
+          className="h-8 w-24 rounded-full bg-mangrove/10"
+        />
+      </div>
+    </header>
+  );
+}
+
 export function Navbar() {
   const t = useTranslations("Nav");
   const pathname = usePathname();

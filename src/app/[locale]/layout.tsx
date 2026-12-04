@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { Suspense } from "react";
 import { Inter, Poppins } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/layout/footer";
-import { Navbar } from "@/components/layout/navbar";
+import { Navbar, NavbarFallback } from "@/components/layout/navbar";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
@@ -38,6 +39,9 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: "Metadata" });
 
   return {
+    metadataBase: new URL(
+      process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+    ),
     title: t("title"),
     description: t("description"),
   };
@@ -62,7 +66,9 @@ export default async function LocaleLayout({
     >
       <body className="flex min-h-svh flex-col bg-background font-sans text-foreground">
         <NextIntlClientProvider messages={messages}>
-          <Navbar />
+          <Suspense fallback={<NavbarFallback />}>
+            <Navbar />
+          </Suspense>
           <main id="main-content" className="flex flex-1 flex-col">
             {children}
           </main>

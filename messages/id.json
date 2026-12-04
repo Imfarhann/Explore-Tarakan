@@ -45,5 +45,82 @@
     "badge": "Tahap 1",
     "description": "Halaman ini masih dalam pengerjaan dan akan dibangun pada tahap berikutnya.",
     "backHome": "Kembali ke beranda"
+  },
+  "Common": {
+    "unverified": "Belum terverifikasi",
+    "closed": "Tutup",
+    "free": "Gratis",
+    "priceFrom": "Mulai {price}",
+    "priceRange": "{min} – {max}",
+    "durationMinutes": "Sekitar {count} menit",
+    "days": {
+      "mon": "Senin",
+      "tue": "Selasa",
+      "wed": "Rabu",
+      "thu": "Kamis",
+      "fri": "Jumat",
+      "sat": "Sabtu",
+      "sun": "Minggu"
+    },
+    "categories": {
+      "label": "Filter kategori",
+      "all": "Semua",
+      "alam": "Alam",
+      "sejarah": "Sejarah",
+      "kuliner": "Kuliner",
+      "belanja": "Belanja",
+      "religi": "Religi",
+      "pulau": "Pulau"
+    }
+  },
+  "Destinations": {
+    "meta": {
+      "title": "Destinasi di Tarakan",
+      "description": "Jelajahi destinasi alam, sejarah, kuliner, belanja, religi, dan pulau di Tarakan, Kalimantan Utara."
+    },
+    "header": {
+      "badge": "Destinasi",
+      "title": "Temukan destinasi di Tarakan",
+      "description": "Saring berdasarkan kategori atau cari nama dan ringkasan tempat yang ingin kamu kunjungi."
+    },
+    "searchLabel": "Cari destinasi",
+    "searchPlaceholder": "Cari nama atau ringkasan...",
+    "searchButton": "Cari",
+    "resultsCount": "{count, plural, =0 {Tidak ada destinasi} other {# destinasi}}",
+    "loading": "Memuat daftar destinasi",
+    "card": {
+      "viewDetail": "Lihat detail"
+    },
+    "empty": {
+      "reset": "Reset filter",
+      "noResultsTitle": "Tidak ada destinasi yang cocok",
+      "noResultsDescription": "Coba kata kunci lain atau ubah filter kategori untuk menemukan destinasi.",
+      "noDataTitle": "Belum ada destinasi",
+      "noDataDescription": "Destinasi akan muncul di sini setelah data perjalanan diterbitkan."
+    }
+  },
+  "DestinationDetail": {
+    "meta": {
+      "fallbackTitle": "Destinasi tidak ditemukan",
+      "fallbackDescription": "Destinasi yang kamu cari belum tersedia di ExploreTarakan."
+    },
+    "loading": "Memuat detail destinasi",
+    "backToList": "Kembali ke daftar destinasi",
+    "aboutTitle": "Tentang destinasi",
+    "galleryTitle": "Galeri foto",
+    "openingHoursTitle": "Jam buka",
+    "ticketTitle": "Harga tiket",
+    "durationTitle": "Estimasi durasi",
+    "tipsTitle": "Tips berkunjung",
+    "addressTitle": "Alamat",
+    "mapsButton": "Buka di Google Maps",
+    "nearestTitle": "Tempat terdekat",
+    "nearestDescription": "Destinasi lain yang bisa dijangkau dari sini.",
+    "distanceLabel": "{distance} km",
+    "notFound": {
+      "title": "Destinasi tidak ditemukan",
+      "description": "Slug yang kamu buka tidak tersedia atau destinasi belum diterbitkan. Kembali ke daftar untuk melihat pilihan lain.",
+      "back": "Kembali ke daftar destinasi"
+    }
   }
 }

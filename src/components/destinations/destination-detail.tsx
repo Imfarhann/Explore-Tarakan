@@ -1,0 +1,257 @@
+import {
+  Clock,
+  Lightbulb,
+  MapPin,
+  Navigation,
+  Ticket,
+  Timer,
+} from "lucide-react";
+import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import { formatDistance } from "@/lib/format";
+import { pickLocalized } from "@/lib/localized";
+import { getDestinationDetail } from "@/lib/places";
+import { cn } from "@/lib/utils";
+import { CategoryBadge } from "./category-badge";
+import { PlaceImage } from "./place-image";
+import {
+  DurationLabel,
+  OpeningHoursList,
+  PriceLabel,
+} from "./place-meta";
+
+type DestinationDetailViewProps = {
+  params: Promise<{ locale: string; slug: string }>;
+};
+
+export async function DestinationDetailView({
+  params,
+}: DestinationDetailViewProps) {
+  const { locale, slug } = await params;
+  const detail = await getDestinationDetail(slug);
+
+  if (!detail) {
+    notFound();
+  }
+
+  const { place, nearest } = detail;
+  const t = await getTranslations({ locale, namespace: "DestinationDetail" });
+
+  const name =
+    pickLocalized(place.name_id, place.name_en, locale) || place.slug;
+  const summary = pickLocalized(place.summary_id, place.summary_en, locale);
+  const description = pickLocalized(
+    place.description_id,
+    place.description_en,
+    locale,
+  );
+  const tips = pickLocalized(place.tips_id, place.tips_en, locale);
+  const images = Array.from(
+    new Set(
+      [place.cover_image, ...place.gallery].filter(
+        (value): value is string => Boolean(value?.trim()),
+      ),
+    ),
+  );
+
+  return (
+    <article className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6 sm:pb-20">
+      <header>
+        <CategoryBadge category={place.category} locale={locale} />
+
+        <h1 className="mt-4 font-heading text-3xl leading-tight font-bold text-ink sm:text-4xl">
+          {name}
+        </h1>
+
+        {summary ? (
+          <p className="mt-3 max-w-3xl text-base leading-relaxed text-ink/70 sm:text-lg">
+            {summary}
+          </p>
+        ) : null}
+
+        {place.address ? (
+          <p className="mt-4 inline-flex items-start gap-2 text-sm text-ink/65">
+            <MapPin
+              className="mt-0.5 size-4 shrink-0 text-crab"
+              aria-hidden="true"
+            />
+            <span>{place.address}</span>
+          </p>
+        ) : null}
+      </header>
+
+      <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,0.9fr)]">
+        <div className="min-w-0">
+          {images.length > 0 ? (
+            <section aria-labelledby="gallery-title">
+              <h2
+                id="gallery-title"
+                className="font-heading text-lg font-semibold text-ink"
+              >
+                {t("galleryTitle")}
+              </h2>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                {images.slice(0, 5).map((src, index) => (
+                  <div
+                    key={`${src}-${index}`}
+                    className={cn(
+                      "relative overflow-hidden rounded-2xl bg-mangrove/10",
+                      index === 0
+                        ? "aspect-[16/9] sm:col-span-2"
+                        : "aspect-[4/3]",
+                    )}
+                  >
+                    <PlaceImage
+                      src={src}
+                      alt={name}
+                      priority={index === 0}
+                      sizes={
+                        index === 0
+                          ? "(min-width: 1024px) 60vw, 100vw"
+                          : "(min-width: 640px) 30vw, 100vw"
+                      }
+                    />
+                  </div>
+                ))}
+              </div>
+            </section>
+          ) : null}
+
+          {description ? (
+            <section className="mt-10" aria-labelledby="about-title">
+              <h2
+                id="about-title"
+                className="font-heading text-lg font-semibold text-ink"
+              >
+                {t("aboutTitle")}
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed whitespace-pre-line text-ink/75 sm:text-base">
+                {description}
+              </p>
+            </section>
+          ) : null}
+
+          {tips ? (
+            <section
+              className="mt-10 rounded-2xl border border-crab/25 bg-crab/10 p-5"
+              aria-labelledby="tips-title"
+            >
+              <h2
+                id="tips-title"
+                className="flex items-center gap-2 font-heading text-lg font-semibold text-ink"
+              >
+                <Lightbulb className="size-5 text-crab" aria-hidden="true" />
+                {t("tipsTitle")}
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed whitespace-pre-line text-ink/75">
+                {tips}
+              </p>
+            </section>
+          ) : null}
+        </div>
+
+        <aside className="lg:sticky lg:top-24 lg:self-start">
+          <div className="rounded-2xl border border-mangrove/10 bg-white/70 p-5 shadow-sm">
+            <h2 className="flex items-center gap-2 font-heading text-base font-semibold text-ink">
+              <Clock className="size-4 text-crab" aria-hidden="true" />
+              {t("openingHoursTitle")}
+            </h2>
+            <OpeningHoursList place={place} locale={locale} />
+
+            <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-mangrove/10 pt-5">
+              <div>
+                <dt className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-ink/55 uppercase">
+                  <Ticket className="size-3.5 text-crab" aria-hidden="true" />
+                  {t("ticketTitle")}
+                </dt>
+                <dd className="mt-1 text-sm font-semibold text-ink">
+                  <PriceLabel place={place} locale={locale} />
+                </dd>
+              </div>
+              <div>
+                <dt className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-ink/55 uppercase">
+                  <Timer className="size-3.5 text-crab" aria-hidden="true" />
+                  {t("durationTitle")}
+                </dt>
+                <dd className="mt-1 text-sm font-semibold text-ink">
+                  <DurationLabel place={place} locale={locale} />
+                </dd>
+              </div>
+            </dl>
+
+            {place.maps_url ? (
+              <a
+                href={place.maps_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-mangrove px-5 text-sm font-semibold text-cream transition-colors hover:bg-mangrove/90 focus-visible:ring-2 focus-visible:ring-mangrove focus-visible:ring-offset-2 focus-visible:ring-offset-cream focus-visible:outline-none"
+              >
+                <Navigation className="size-4" aria-hidden="true" />
+                {t("mapsButton")}
+              </a>
+            ) : null}
+          </div>
+        </aside>
+      </div>
+
+      {nearest.length > 0 ? (
+        <section className="mt-14" aria-labelledby="nearest-title">
+          <h2
+            id="nearest-title"
+            className="font-heading text-xl font-semibold text-ink"
+          >
+            {t("nearestTitle")}
+          </h2>
+          <p className="mt-1 text-sm text-ink/65">{t("nearestDescription")}</p>
+
+          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {nearest.map(({ place: nearbyPlace, distanceKm }) => {
+              const nearbyName =
+                pickLocalized(
+                  nearbyPlace.name_id,
+                  nearbyPlace.name_en,
+                  locale,
+                ) || nearbyPlace.slug;
+
+              return (
+                <Link
+                  key={nearbyPlace.id}
+                  href={`/destinasi/${nearbyPlace.slug}`}
+                  className="group flex gap-3 rounded-2xl border border-mangrove/10 bg-white p-3 shadow-sm transition-shadow hover:shadow-md focus-visible:ring-2 focus-visible:ring-mangrove focus-visible:ring-offset-2 focus-visible:ring-offset-cream focus-visible:outline-none"
+                >
+                  <div className="relative size-20 shrink-0 overflow-hidden rounded-xl bg-mangrove/10">
+                    <PlaceImage
+                      src={nearbyPlace.cover_image}
+                      alt={nearbyName}
+                      sizes="80px"
+                      className="transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <CategoryBadge
+                      category={nearbyPlace.category}
+                      locale={locale}
+                    />
+                    <h3 className="mt-1 line-clamp-2 font-heading text-sm font-semibold text-ink">
+                      {nearbyName}
+                    </h3>
+                    <p className="mt-2 inline-flex items-center gap-1 text-xs text-ink/60">
+                      <Navigation
+                        className="size-3.5 text-crab"
+                        aria-hidden="true"
+                      />
+                      {t("distanceLabel", {
+                        distance: formatDistance(distanceKm, locale),
+                      })}
+                    </p>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      ) : null}
+    </article>
+  );
+}

@@ -45,5 +45,82 @@
     "badge": "Stage 1",
     "description": "This page is still in progress and will be built in the next stage.",
     "backHome": "Back to home"
+  },
+  "Common": {
+    "unverified": "Not verified yet",
+    "closed": "Closed",
+    "free": "Free",
+    "priceFrom": "From {price}",
+    "priceRange": "{min} – {max}",
+    "durationMinutes": "About {count} minutes",
+    "days": {
+      "mon": "Monday",
+      "tue": "Tuesday",
+      "wed": "Wednesday",
+      "thu": "Thursday",
+      "fri": "Friday",
+      "sat": "Saturday",
+      "sun": "Sunday"
+    },
+    "categories": {
+      "label": "Filter by category",
+      "all": "All",
+      "alam": "Nature",
+      "sejarah": "History",
+      "kuliner": "Food",
+      "belanja": "Shopping",
+      "religi": "Religious",
+      "pulau": "Islands"
+    }
+  },
+  "Destinations": {
+    "meta": {
+      "title": "Destinations in Tarakan",
+      "description": "Explore nature, history, food, shopping, religious, and island destinations in Tarakan, North Kalimantan."
+    },
+    "header": {
+      "badge": "Destinations",
+      "title": "Find destinations in Tarakan",
+      "description": "Filter by category or search place names and summaries to plan your visit."
+    },
+    "searchLabel": "Search destinations",
+    "searchPlaceholder": "Search names or summaries...",
+    "searchButton": "Search",
+    "resultsCount": "{count, plural, =0 {No destinations} one {# destination} other {# destinations}}",
+    "loading": "Loading destinations",
+    "card": {
+      "viewDetail": "View details"
+    },
+    "empty": {
+      "reset": "Reset filters",
+      "noResultsTitle": "No matching destinations",
+      "noResultsDescription": "Try another keyword or change the category filter to find a destination.",
+      "noDataTitle": "No destinations yet",
+      "noDataDescription": "Destinations will appear here once travel data is published."
+    }
+  },
+  "DestinationDetail": {
+    "meta": {
+      "fallbackTitle": "Destination not found",
+      "fallbackDescription": "The destination you are looking for is not available on ExploreTarakan yet."
+    },
+    "loading": "Loading destination details",
+    "backToList": "Back to destinations",
+    "aboutTitle": "About this destination",
+    "galleryTitle": "Photo gallery",
+    "openingHoursTitle": "Opening hours",
+    "ticketTitle": "Ticket price",
+    "durationTitle": "Estimated duration",
+    "tipsTitle": "Visitor tips",
+    "addressTitle": "Address",
+    "mapsButton": "Open in Google Maps",
+    "nearestTitle": "Nearby places",
+    "nearestDescription": "Other destinations you can reach from here.",
+    "distanceLabel": "{distance} km",
+    "notFound": {
+      "title": "Destination not found",
+      "description": "The slug you opened is unavailable or the destination has not been published. Return to the list to see other options.",
+      "back": "Back to destinations"
+    }
   }
 }
