@@ -70,7 +70,12 @@
       "kuliner": "Kuliner",
       "belanja": "Belanja",
       "religi": "Religi",
-      "pulau": "Pulau"
+      "pulau": "Pulau",
+      "seafood": "Seafood",
+      "kepiting": "Kepiting",
+      "kopi": "Kopi",
+      "jajanan": "Jajanan",
+      "sarapan": "Sarapan"
     }
   },
   "Destinations": {
@@ -114,6 +119,7 @@
     "tipsTitle": "Tips berkunjung",
     "addressTitle": "Alamat",
     "mapsButton": "Buka di Google Maps",
+    "locationTitle": "Lokasi di peta",
     "nearestTitle": "Tempat terdekat",
     "nearestDescription": "Destinasi lain yang bisa dijangkau dari sini.",
     "distanceLabel": "{distance} km",
@@ -121,6 +127,33 @@
       "title": "Destinasi tidak ditemukan",
       "description": "Slug yang kamu buka tidak tersedia atau destinasi belum diterbitkan. Kembali ke daftar untuk melihat pilihan lain.",
       "back": "Kembali ke daftar destinasi"
+    }
+  },
+  "Map": {
+    "meta": {
+      "title": "Peta Tarakan",
+      "description": "Jelajahi destinasi dan tempat makan yang sudah terbit di Tarakan lewat peta interaktif."
+    },
+    "title": "Peta Tarakan",
+    "subtitle": "Lihat sebaran destinasi dan tempat makan yang sudah terbit. Pilih kategori untuk menyaring titik.",
+    "loading": "Memuat peta",
+    "filterLabel": "Filter kategori peta",
+    "all": "Semua",
+    "resultsCount": "{count, plural, =0 {Tidak ada tempat} other {# tempat}}",
+    "mapLabel": "Peta interaktif Tarakan",
+    "viewDetail": "Lihat detail",
+    "openMaps": "Buka di Google Maps",
+    "zoomIn": "Perbesar peta",
+    "zoomOut": "Perkecil peta",
+    "miniMap": {
+      "label": "Lokasi di peta",
+      "loading": "Memuat peta lokasi"
+    },
+    "empty": {
+      "noPlacesTitle": "Belum ada tempat di peta",
+      "noPlacesDescription": "Titik akan muncul setelah data tempat terbit dan koordinatnya terisi.",
+      "noResultsTitle": "Tidak ada tempat untuk kategori ini",
+      "noResultsDescription": "Pilih kategori lain untuk melihat titik di peta."
     }
   }
 }

@@ -11,8 +11,9 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { formatDistance } from "@/lib/format";
 import { pickLocalized } from "@/lib/localized";
-import { getDestinationDetail } from "@/lib/places";
+import { getDestinationDetail, hasValidCoordinates } from "@/lib/places";
 import { cn } from "@/lib/utils";
+import { PlaceMiniMap } from "@/components/map/place-mini-map";
 import { CategoryBadge } from "./category-badge";
 import { PlaceImage } from "./place-image";
 import {
@@ -47,6 +48,7 @@ export async function DestinationDetailView({
     locale,
   );
   const tips = pickLocalized(place.tips_id, place.tips_en, locale);
+  const hasCoordinates = hasValidCoordinates(place.lat, place.lng);
   const images = Array.from(
     new Set(
       [place.cover_image, ...place.gallery].filter(
@@ -129,6 +131,31 @@ export async function DestinationDetailView({
               <p className="mt-3 text-sm leading-relaxed whitespace-pre-line text-ink/75 sm:text-base">
                 {description}
               </p>
+            </section>
+          ) : null}
+
+          {hasCoordinates ? (
+            <section className="mt-10" aria-labelledby="location-title">
+              <h2
+                id="location-title"
+                className="flex items-center gap-2 font-heading text-lg font-semibold text-ink"
+              >
+                <MapPin className="size-5 text-crab" aria-hidden="true" />
+                {t("locationTitle")}
+              </h2>
+              <div className="mt-3">
+                <PlaceMiniMap
+                  place={{
+                    slug: place.slug,
+                    category: place.category,
+                    name_id: place.name_id,
+                    name_en: place.name_en,
+                    lat: place.lat,
+                    lng: place.lng,
+                  }}
+                  locale={locale}
+                />
+              </div>
             </section>
           ) : null}
 

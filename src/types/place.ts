@@ -37,3 +37,19 @@ export interface Place {
 }
 
 export type PlaceSeed = Omit<Place, "id" | "updated_at">;
+
+export type MapPlace = Pick<
+  Place,
+  | "id"
+  | "slug"
+  | "type"
+  | "category"
+  | "name_id"
+  | "name_en"
+  | "summary_id"
+  | "summary_en"
+  | "lat"
+  | "lng"
+  | "maps_url"
+  | "cover_image"
+>;

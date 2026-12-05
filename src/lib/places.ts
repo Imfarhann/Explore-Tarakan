@@ -4,7 +4,7 @@ import {
   createServerSupabaseClient,
   isSupabaseConfigured,
 } from "@/lib/supabase";
-import type { Place } from "@/types/place";
+import type { MapPlace, Place } from "@/types/place";
 
 const PLACE_COLUMNS = [
   "id",
@@ -34,6 +34,21 @@ const PLACE_COLUMNS = [
   "maps_url",
   "is_published",
   "updated_at",
+].join(", ");
+
+const MAP_PLACE_COLUMNS = [
+  "id",
+  "slug",
+  "type",
+  "category",
+  "name_id",
+  "name_en",
+  "summary_id",
+  "summary_en",
+  "lat",
+  "lng",
+  "maps_url",
+  "cover_image",
 ].join(", ");
 
 export type NearestPlace = {
@@ -75,6 +90,46 @@ export const getPublishedAttractions = cache(async (): Promise<Place[]> => {
   }
 
   return (data as unknown as Place[]).map(normalizePlace);
+});
+
+export function hasValidCoordinates(
+  lat: number | null | undefined,
+  lng: number | null | undefined,
+): boolean {
+  return (
+    typeof lat === "number" &&
+    typeof lng === "number" &&
+    Number.isFinite(lat) &&
+    Number.isFinite(lng) &&
+    lat !== 0 &&
+    lng !== 0 &&
+    Math.abs(lat) <= 90 &&
+    Math.abs(lng) <= 180
+  );
+}
+
+export const getMapPlaces = cache(async (): Promise<MapPlace[]> => {
+  if (!isSupabaseConfigured()) {
+    return [];
+  }
+
+  const supabase = createServerSupabaseClient();
+  const { data, error } = await supabase
+    .from("places")
+    .select(MAP_PLACE_COLUMNS)
+    .in("type", ["attraction", "food"])
+    .eq("is_published", true)
+    .order("popularity", { ascending: false })
+    .order("name_id", { ascending: true });
+
+  if (error) {
+    console.error("Failed to load map places:", error.message);
+    return [];
+  }
+
+  return (data as unknown as MapPlace[]).filter((place) =>
+    hasValidCoordinates(place.lat, place.lng),
+  );
 });
 
 export const getDestinationDetail = cache(

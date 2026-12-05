@@ -70,7 +70,12 @@
       "kuliner": "Food",
       "belanja": "Shopping",
       "religi": "Religious",
-      "pulau": "Islands"
+      "pulau": "Islands",
+      "seafood": "Seafood",
+      "kepiting": "Crab",
+      "kopi": "Coffee",
+      "jajanan": "Snacks",
+      "sarapan": "Breakfast"
     }
   },
   "Destinations": {
@@ -114,6 +119,7 @@
     "tipsTitle": "Visitor tips",
     "addressTitle": "Address",
     "mapsButton": "Open in Google Maps",
+    "locationTitle": "Location on the map",
     "nearestTitle": "Nearby places",
     "nearestDescription": "Other destinations you can reach from here.",
     "distanceLabel": "{distance} km",
@@ -121,6 +127,33 @@
       "title": "Destination not found",
       "description": "The slug you opened is unavailable or the destination has not been published. Return to the list to see other options.",
       "back": "Back to destinations"
+    }
+  },
+  "Map": {
+    "meta": {
+      "title": "Tarakan Map",
+      "description": "Explore published destinations and food spots in Tarakan on an interactive map."
+    },
+    "title": "Tarakan Map",
+    "subtitle": "See where published destinations and food spots are located. Pick a category to filter the points.",
+    "loading": "Loading map",
+    "filterLabel": "Filter map by category",
+    "all": "All",
+    "resultsCount": "{count, plural, =0 {No places} one {# place} other {# places}}",
+    "mapLabel": "Interactive map of Tarakan",
+    "viewDetail": "View details",
+    "openMaps": "Open in Google Maps",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "miniMap": {
+      "label": "Location on the map",
+      "loading": "Loading location map"
+    },
+    "empty": {
+      "noPlacesTitle": "No places on the map yet",
+      "noPlacesDescription": "Points will appear once place data is published and coordinates are filled in.",
+      "noResultsTitle": "No places in this category",
+      "noResultsDescription": "Choose another category to see points on the map."
     }
   }
 }
