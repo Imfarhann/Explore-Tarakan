@@ -7,6 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test": "vitest run",
+    "try:itinerary": "tsx scripts/try-itinerary.ts",
     "seed": "node scripts/seed.mjs",
     "seed:convert": "node scripts/xlsx-to-seed.mjs"
   },
@@ -38,6 +40,8 @@
     "eslint-config-next": "16.5.0",
     "read-excel-file": "^9.3.20",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vitest": "^3.2.7"
   }
 }
