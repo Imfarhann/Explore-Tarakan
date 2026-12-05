@@ -92,6 +92,43 @@ export const getPublishedAttractions = cache(async (): Promise<Place[]> => {
   return (data as unknown as Place[]).map(normalizePlace);
 });
 
+export const getPublishedFood = cache(async (): Promise<Place[]> => {
+  if (!isSupabaseConfigured()) {
+    return [];
+  }
+
+  const supabase = createServerSupabaseClient();
+  const { data, error } = await supabase
+    .from("places")
+    .select(PLACE_COLUMNS)
+    .eq("type", "food")
+    .eq("is_published", true)
+    .order("popularity", { ascending: false })
+    .order("name_id", { ascending: true });
+
+  if (error) {
+    console.error("Failed to load published food places:", error.message);
+    return [];
+  }
+
+  return (data as unknown as Place[]).map(normalizePlace);
+});
+
+function getNearestPlaces(
+  places: Place[],
+  place: Place,
+  limit = 3,
+): NearestPlace[] {
+  return places
+    .filter((item) => item.id !== place.id)
+    .map((item) => ({
+      place: item,
+      distanceKm: haversineKm(place, item),
+    }))
+    .sort((a, b) => a.distanceKm - b.distanceKm)
+    .slice(0, limit);
+}
+
 export function hasValidCoordinates(
   lat: number | null | undefined,
   lng: number | null | undefined,
@@ -141,16 +178,20 @@ export const getDestinationDetail = cache(
       return null;
     }
 
-    const nearest = places
-      .filter((item) => item.id !== place.id)
-      .map((item) => ({
-        place: item,
-        distanceKm: haversineKm(place, item),
-      }))
-      .sort((a, b) => a.distanceKm - b.distanceKm)
-      .slice(0, 3);
+    return { place, nearest: getNearestPlaces(places, place) };
+  },
+);
 
-    return { place, nearest };
+export const getFoodDetail = cache(
+  async (slug: string): Promise<DestinationDetail | null> => {
+    const places = await getPublishedFood();
+    const place = places.find((item) => item.slug === slug);
+
+    if (!place) {
+      return null;
+    }
+
+    return { place, nearest: getNearestPlaces(places, place) };
   },
 );
 
@@ -161,9 +202,16 @@ export function normalizeSearchQuery(
   return raw?.trim().slice(0, 100) ?? "";
 }
 
+type FilterPlacesOptions = {
+  category?: string;
+  priceLevel?: 1 | 2 | 3;
+  query?: string;
+  locale: string;
+};
+
 export function filterPlaces(
   places: Place[],
-  options: { category?: string; query?: string; locale: string },
+  options: FilterPlacesOptions,
 ): Place[] {
   const query = options.query?.toLocaleLowerCase(options.locale) ?? "";
 
@@ -172,6 +220,13 @@ export function filterPlaces(
       options.category &&
       options.category !== "all" &&
       place.category !== options.category
+    ) {
+      return false;
+    }
+
+    if (
+      options.priceLevel !== undefined &&
+      place.price_level !== options.priceLevel
     ) {
       return false;
     }

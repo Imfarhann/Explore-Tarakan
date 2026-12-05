@@ -17,6 +17,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { isMapCategory } from "@/lib/categories";
 import { pickLocalized } from "@/lib/localized";
+import { getPlaceHref } from "@/lib/place-links";
 import type { MapPlace } from "@/types/place";
 import {
   configureDefaultLeafletIcon,
@@ -33,12 +34,6 @@ type MapCanvasProps = {
   locale: string;
   center: [number, number];
 };
-
-function getDetailHref(place: MapPlace): string {
-  return place.type === "food"
-    ? `/kuliner/${place.slug}`
-    : `/destinasi/${place.slug}`;
-}
 
 export default function MapCanvas({
   places,
@@ -128,7 +123,7 @@ export default function MapCanvas({
 
                     <div className="mt-3 flex flex-col gap-1.5">
                       <Link
-                        href={getDetailHref(place)}
+                        href={getPlaceHref(place)}
                         className="inline-flex min-h-9 items-center justify-center rounded-full bg-mangrove px-3 text-xs font-semibold text-cream transition-colors hover:bg-mangrove/90 focus-visible:ring-2 focus-visible:ring-mangrove focus-visible:ring-offset-2 focus-visible:outline-none"
                       >
                         {t("viewDetail")}

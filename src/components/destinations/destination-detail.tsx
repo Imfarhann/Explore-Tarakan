@@ -11,6 +11,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { formatDistance } from "@/lib/format";
 import { pickLocalized } from "@/lib/localized";
+import { getPlaceHref } from "@/lib/place-links";
 import { getDestinationDetail, hasValidCoordinates } from "@/lib/places";
 import { cn } from "@/lib/utils";
 import { PlaceMiniMap } from "@/components/map/place-mini-map";
@@ -244,7 +245,7 @@ export async function DestinationDetailView({
               return (
                 <Link
                   key={nearbyPlace.id}
-                  href={`/destinasi/${nearbyPlace.slug}`}
+                  href={getPlaceHref(nearbyPlace)}
                   className="group flex gap-3 rounded-2xl border border-mangrove/10 bg-white p-3 shadow-sm transition-shadow hover:shadow-md focus-visible:ring-2 focus-visible:ring-mangrove focus-visible:ring-offset-2 focus-visible:ring-offset-cream focus-visible:outline-none"
                 >
                   <div className="relative size-20 shrink-0 overflow-hidden rounded-xl bg-mangrove/10">

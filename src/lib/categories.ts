@@ -1,7 +1,6 @@
 export const destinationCategories = [
   "alam",
   "sejarah",
-  "kuliner",
   "belanja",
   "religi",
   "pulau",
@@ -32,6 +31,15 @@ export function isDestinationCategory(
   return (
     typeof value === "string" &&
     (destinationCategories as readonly string[]).includes(value)
+  );
+}
+
+export function isFoodCategory(
+  value: string | undefined,
+): value is FoodCategory {
+  return (
+    typeof value === "string" &&
+    (foodCategories as readonly string[]).includes(value)
   );
 }
 

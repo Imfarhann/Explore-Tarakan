@@ -104,6 +104,65 @@
       "noDataDescription": "Destinations will appear here once travel data is published."
     }
   },
+  "Food": {
+    "meta": {
+      "title": "Food in Tarakan",
+      "description": "Find seafood, crab, coffee, snacks, and breakfast spots in Tarakan, North Kalimantan."
+    },
+    "header": {
+      "badge": "Food",
+      "title": "Find places to eat in Tarakan",
+      "description": "Filter by type and price range, or search for the food spot you want to try."
+    },
+    "searchLabel": "Search food spots",
+    "searchPlaceholder": "Search names or summaries...",
+    "searchButton": "Search",
+    "resultsCount": "{count, plural, =0 {No food spots} one {# food spot} other {# food spots}}",
+    "loading": "Loading food spots",
+    "filters": {
+      "typeLabel": "Food type",
+      "priceLabel": "Price range",
+      "allTypes": "All types",
+      "allPrices": "All prices"
+    },
+    "priceLow": "Budget",
+    "priceMedium": "Mid-range",
+    "priceHigh": "Premium",
+    "card": {
+      "viewDetail": "View details"
+    },
+    "empty": {
+      "reset": "Reset filters",
+      "noResultsTitle": "No matching food spots",
+      "noResultsDescription": "Try another keyword or change the type and price filters.",
+      "noDataTitle": "No food spots yet",
+      "noDataDescription": "Food spots will appear here once their data is published."
+    }
+  },
+  "FoodDetail": {
+    "meta": {
+      "fallbackTitle": "Food spot not found",
+      "fallbackDescription": "The food spot you are looking for is not available on ExploreTarakan yet."
+    },
+    "loading": "Loading food spot details",
+    "backToList": "Back to food spots",
+    "aboutTitle": "About this food spot",
+    "galleryTitle": "Photo gallery",
+    "menuTitle": "Signature menu",
+    "openingHoursTitle": "Opening hours",
+    "priceTitle": "Price range",
+    "tipsTitle": "Visitor tips",
+    "locationTitle": "Location on the map",
+    "mapsButton": "Open in Google Maps",
+    "nearestTitle": "Nearby food spots",
+    "nearestDescription": "Other food spots you can reach from here.",
+    "distanceLabel": "{distance} km",
+    "notFound": {
+      "title": "Food spot not found",
+      "description": "The slug you opened is unavailable or the food spot has not been published. Return to the list to see other options.",
+      "back": "Back to food spots"
+    }
+  },
   "DestinationDetail": {
     "meta": {
       "fallbackTitle": "Destination not found",
