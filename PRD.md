@@ -62,7 +62,7 @@ ExploreTarakan adalah website mobile-first yang membantu wisatawan lokal dan lua
 
 ### F5. Generator Itinerary (fitur unggulan)
 
-**Input:** jumlah hari (1-3), minat (multi-pilih), budget per hari (hemat / sedang / bebas), moda transportasi (motor / mobil / ojek-taksi online), jam mulai, jumlah orang (opsional).
+**Input:** jumlah hari (1-3), minat (multi-pilih), budget per hari (hemat / sedang / bebas), moda transportasi (motor / mobil / ojek-taksi online), jam mulai, jumlah orang (opsional), dan tanggal mulai (opsional, default hari ini menurut zona waktu WITA; hari ke-N = tanggal mulai + N-1 hari, dipakai untuk memilih jam buka per hari).
 
 **Output:** rencana per hari berisi urutan tempat dengan jam kedatangan, durasi, estimasi jarak/waktu tempuh antar titik, dan 1 pilihan makan siang/malam per hari.
 
@@ -144,7 +144,7 @@ Nama "Beki" dan "Kiti" bersifat sementara dan boleh diganti.
 
 - id (uuid), slug (unique), type (`attraction` | `food` | `lodging`), category, name\_id, name\_en, summary\_id, summary\_en, description\_id, description\_en
 - lat, lng, address, price\_min, price\_max, price\_level (1-3)
-- opening\_hours (jsonb: per hari buka/tutup), visit\_duration\_min (menit)
+- opening\_hours (jsonb: kunci mon..sun; \["HH:MM","HH:MM"\] = buka, null = tutup, kunci tidak ada = belum diketahui), visit\_duration\_min (menit)
 - popularity (1-5), tags (text\[\]), tips\_id, tips\_en
 - cover\_image, gallery (text\[\]), maps\_url, is\_published, updated\_at
 
@@ -162,7 +162,7 @@ Nama "Beki" dan "Kiti" bersifat sementara dan boleh diganti.
 - `/destinasi` dan `/destinasi/[slug]`
 - `/kuliner` dan `/kuliner/[slug]`
 - `/peta`
-- `/itinerary` (form) dan `/itinerary/[id]` (hasil yang bisa dibagikan)
+- `/itinerary` (form) dan `/itinerary/result?...` (hasil dihitung ulang dari parameter URL, jadi bisa dibagikan tanpa database)
 - `/sejarah-budaya` dan `/sejarah-budaya/[slug]`
 - `/info-praktis`
 - `/tentang` (cerita proyek, asal-usul maskot Beki dan Kiti, kontak/umpan balik)
@@ -232,6 +232,7 @@ Prinsip: verifikasi jam buka dan harga tiket secara langsung/online, foto asli l
 - Pisahkan logika itinerary ke modul murni (`lib/itinerary/`) agar mudah diuji unit.
 - Semua teks UI lewat file terjemahan (`messages/id.json`, `messages/en.json`), jangan hardcode.
 - Jangan menambah fitur di luar PRD tanpa konfirmasi.
+- Fungsi murni di `lib/itinerary/` tidak boleh mengimpor Supabase, React, atau Next.js, dan tidak boleh memuat teks tampilan.
 
 **Urutan pengerjaan yang disarankan (satu prompt per tahap)**
 
@@ -291,7 +292,23 @@ explore-tarakan/
 
 **Keamanan data (Row Level Security):** tabel `places` dan `articles` dapat dibaca publik hanya jika `is_published = true`; penulisan hanya lewat service role atau dashboard Supabase. Tabel `itineraries` boleh insert dan baca publik tanpa login, tetapi tanpa data pribadi.
 
+**Izin tabel (GRANT), wajib untuk proyek Supabase baru:** sejak 30 Mei 2026 tabel baru di schema `public` tidak otomatis terbuka untuk Data API, sehingga tanpa `GRANT` muncul error `permission denied for table` (kode 42501). `supabase/schema.sql` harus memuat izin minimal berikut di akhirnya, dan jangan memakai `GRANT ALL`:
+
+```sql
+grant usage on schema public to anon, authenticated, service_role;
+grant select on table public.places to anon, authenticated;
+grant select on table public.articles to anon, authenticated;
+grant select, insert on table public.itineraries to anon, authenticated;
+grant select, insert, update, delete on table public.places to service_role;
+grant select, insert, update, delete on table public.articles to service_role;
+grant select, insert, update, delete on table public.itineraries to service_role;
+```
+
+Gunakan kunci `publishable` untuk `NEXT_PUBLIC_SUPABASE_ANON_KEY` dan kunci `secret` untuk `SUPABASE_SERVICE_ROLE_KEY`; keduanya jangan tertukar, dan kunci secret jangan pernah dibagikan.
+
 **Skrip yang harus ada di `package.json`:** `dev`, `build`, `lint`, `test`, dan `seed` (memasukkan `supabase/seed.json` ke database).
+
+**Skrip tambahan:** `seed:convert` (mengubah spreadsheet di `data/` menjadi `supabase/seed.json`) dan `try:itinerary` (mencetak hasil itinerary dari data asli untuk uji manual).
 
 ## 15. Spesifikasi Detail Generator Itinerary
 
@@ -311,6 +328,7 @@ interface ItineraryInput {
   transport: Transport;
   startTime: string;      // "08:00"
   people?: number;        // opsional, default 1
+  startDate?: string;     // YYYY-MM-DD, default hari ini (WITA)
   seed?: number;          // untuk "Acak ulang"
 }
 
@@ -318,12 +336,24 @@ interface ItineraryStop {
   placeId: string;
   arrive: string;         // "09:15"
   leave: string;          // "10:45"
+  hoursVerified: boolean;   // false = jam buka belum terverifikasi
   travelFromPrevMin: number;
   distanceFromPrevKm: number;
   kind: "attraction" | "meal";
 }
 
-interface ItineraryDay { day: number; stops: ItineraryStop[]; totalKm: number; }
+interface ItineraryDay { day: number; date: string; stops: ItineraryStop[]; totalKm: number; }
+
+interface ItineraryWarning {
+  code: "NO_MATCH" | "NOT_ENOUGH_CANDIDATES" | "DAY_UNDERFILLED" | "HOURS_UNVERIFIED" | "ISLAND_FULL_DAY";
+  params?: Record<string, string | number>;   // contoh: { day: 2, count: 1 }
+}
+
+interface ItineraryResult {
+  status: "ok" | "partial" | "no_match";
+  days: ItineraryDay[];
+  warnings: ItineraryWarning[];   // kode saja, UI yang menerjemahkan
+}
 ```
 
 **Asumsi perhitungan (konfigurasi awal, perlu divalidasi lokal)**
@@ -364,8 +394,13 @@ skor = 0.5 \cdot kecocokanMinat + 0.3 \cdot (popularity / 5) + 0.2 \cdot kedekat
 
 **Aturan khusus**
 
-- Tempat bertag `pulau` dianggap aktivitas satu hari penuh (butuh perjalanan laut) dan tidak digabung dengan tempat lain pada hari yang sama.
-- Tempat tanpa jam buka (`opening_hours` kosong) dianggap buka sepanjang hari, tetapi ditandai "jam buka belum terverifikasi" di UI.
+- Tempat bertag `pulau` dianggap aktivitas satu hari penuh (butuh perjalanan laut), tidak digabung dengan tempat lain pada hari yang sama, dan tanpa slot makan (peringatan ISLAND\_FULL\_DAY).
+- Tempat tanpa jam buka (`opening_hours` kosong atau tidak ada) dianggap buka sepanjang hari, tetapi ditandai hoursVerified = false; UI menampilkan "jam buka belum terverifikasi".
+- Makna isi `opening_hours` per hari: `["08:00","17:00"]` = buka pada jam itu; `null` = tutup; kunci hari tidak ada di objek = belum diketahui (buka sepanjang hari, `hoursVerified = false`). Ini sama dengan aturan di spreadsheet: sel jam dikosongkan = belum diketahui, `tutup` = `null`.
+- Biaya dihitung `price_max` × jumlah orang; batas anggaran per orang per hari dikalikan jumlah orang.
+- Nilai bawaan bila data kosong: durasi kunjungan 90 menit, makan 60 menit, hari pulau 480 menit. Perjalanan ke tempat pertama dihitung dari pusat kota.
+- Hari ke-N memakai `startDate` + (N-1) hari untuk memilih kunci hari (`mon` sampai `sun`).
+- Fungsi di `lib/itinerary/` tidak boleh berisi teks tampilan. Peringatan dikembalikan sebagai kode dan parameter, dan UI menerjemahkannya lewat `messages/*.json`.
 
 **Kasus tepi yang wajib ditangani**
 
@@ -373,7 +408,7 @@ skor = 0.5 \cdot kecocokanMinat + 0.3 \cdot (popularity / 5) + 0.2 \cdot kedekat
 - Tempat kurang dari yang dibutuhkan untuk jumlah hari yang dipilih: buat hari dengan lebih sedikit aktivitas, jangan duplikasi tempat.
 - Input tidak valid atau parameter URL rusak: kembali ke form dengan nilai default.
 
-**Parameter URL untuk berbagi:** `/itinerary/result?d=2&i=alam,sejarah&b=sedang&m=motor&s=08:00&p=2&seed=42`. Hasil dihitung ulang dari parameter ini, jadi tabel `itineraries` hanya opsional untuk membuat kode pendek.
+**Parameter URL untuk berbagi:** `/itinerary/result?d=2&i=alam,sejarah&b=sedang&m=motor&s=08:00&p=2&date=2026-12-05&seed=42`. Hasil dihitung ulang dari parameter ini, jadi tabel `itineraries` hanya opsional untuk membuat kode pendek.
 
 ## 16. Contoh Data Seed
 
