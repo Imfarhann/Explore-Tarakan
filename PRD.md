@@ -150,7 +150,7 @@ Nama "Beki" dan "Kiti" bersifat sementara dan boleh diganti.
 
 **articles** (sejarah & budaya)
 
-- id, slug, title\_id, title\_en, body\_id, body\_en, cover\_image, related\_place\_ids (uuid\[\])
+- id, slug, title\_id, title\_en, body\_id, body\_en (markdown), cover\_image, related\_place\_ids (uuid\[\]), is\_published (boolean, default false), updated\_at (timestamptz, otomatis lewat trigger seperti places)
 
 **itineraries** (opsional untuk berbagi, tanpa login)
 
