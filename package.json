@@ -10,6 +10,7 @@
     "test": "vitest run",
     "try:itinerary": "tsx scripts/try-itinerary.ts",
     "seed": "node scripts/seed.mjs",
+    "seed:articles": "node scripts/seed.mjs articles",
     "seed:convert": "node scripts/xlsx-to-seed.mjs"
   },
   "dependencies": {

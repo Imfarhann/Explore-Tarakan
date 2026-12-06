@@ -12,3 +12,17 @@ export function formatDistance(distanceKm: number, locale: string): string {
     maximumFractionDigits: 1,
   }).format(distanceKm);
 }
+
+export function formatDate(value: string, locale: string): string {
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return "";
+  }
+
+  return new Intl.DateTimeFormat(locale, {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(date);
+}

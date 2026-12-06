@@ -39,7 +39,23 @@
     "description": "Mangroves, crab cuisine, World War II history, and nearby islands — all in one place.",
     "planCta": "Build an Itinerary",
     "exploreCta": "Explore Destinations",
-    "location": "Tarakan, North Kalimantan"
+    "location": "Tarakan, North Kalimantan",
+    "sections": {
+      "destinations": {
+        "title": "Featured destinations",
+        "description": "The most popular published destinations to start exploring Tarakan."
+      },
+      "food": {
+        "title": "Must-try food",
+        "description": "The most popular published food spots, from seafood to coffee."
+      },
+      "history": {
+        "title": "History & culture",
+        "description": "Short reads on Tarakan's history, culture, and mangrove stories."
+      },
+      "viewAll": "View all",
+      "loading": "Loading picks for you"
+    }
   },
   "Placeholder": {
     "badge": "Stage 1",
@@ -340,5 +356,73 @@
       "form": "Loading itinerary form",
       "result": "Building itinerary"
     }
+  },
+  "Articles": {
+    "meta": {
+      "title": "History & Culture of Tarakan",
+      "description": "Read articles about the history, culture, signature food, and mangrove stories of Tarakan.",
+      "fallbackTitle": "Article not found",
+      "fallbackDescription": "The article you are looking for is unavailable or has not been published."
+    },
+    "header": {
+      "badge": "History & Culture",
+      "title": "Stories of Tarakan's history and culture",
+      "description": "Short articles about the history, heritage, culture, food, and mangroves of Tarakan."
+    },
+    "badge": "Article",
+    "loading": "Loading articles",
+    "count": "{count, plural, =0 {No articles} one {# article} other {# articles}}",
+    "updated": "Updated {date}",
+    "readArticle": "Read article",
+    "backToList": "Back to History & Culture",
+    "relatedTitle": "Related destinations",
+    "relatedDescription": "Places connected to this article.",
+    "empty": {
+      "title": "No articles yet",
+      "description": "History and culture articles will appear here once they are published."
+    },
+    "notFound": {
+      "title": "Article not found",
+      "description": "The slug you opened is unavailable or the article has not been published. Return to the list to read another article.",
+      "back": "Back to History & Culture"
+    }
+  },
+  "Practical": {
+    "meta": {
+      "title": "Practical Info for Tarakan",
+      "description": "A practical guide to visiting Tarakan: transport, important contacts, tips, and lodging."
+    },
+    "header": {
+      "badge": "Practical Info",
+      "title": "Prepare before you go to Tarakan",
+      "description": "Practical information about getting there, local transport, important contacts, tips, and lodging."
+    },
+    "loading": "Loading practical info",
+    "lodging": {
+      "badge": "Lodging",
+      "priceLabel": "Price range",
+      "maps": "Google Maps"
+    }
+  },
+  "About": {
+    "meta": {
+      "title": "About ExploreTarakan",
+      "description": "About the ExploreTarakan project, its goals, and how to give feedback."
+    },
+    "badge": "About",
+    "title": "About ExploreTarakan",
+    "description": "A lightweight travel guide to help travellers and locals discover Tarakan.",
+    "aboutTitle": "About the project",
+    "aboutBody": "[FILL IN: a short story about the ExploreTarakan project, who runs it, and why it was created.]",
+    "goalsTitle": "Goals",
+    "goals": [
+      "[FILL IN: first goal of the project.]",
+      "[FILL IN: second goal of the project.]",
+      "[FILL IN: third goal of the project.]"
+    ],
+    "feedbackTitle": "Feedback",
+    "feedbackDescription": "[FILL IN: explain how to send feedback, data corrections, or error reports.]",
+    "feedbackCta": "[FILL IN: feedback form link]",
+    "feedbackNote": "[FILL IN: additional note, e.g. email address or official channel, with source.]"
   }
 }

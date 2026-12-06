@@ -114,6 +114,58 @@ export const getPublishedFood = cache(async (): Promise<Place[]> => {
   return (data as unknown as Place[]).map(normalizePlace);
 });
 
+export const getPublishedLodging = cache(async (): Promise<Place[]> => {
+  if (!isSupabaseConfigured()) {
+    return [];
+  }
+
+  const supabase = createServerSupabaseClient();
+  const { data, error } = await supabase
+    .from("places")
+    .select(PLACE_COLUMNS)
+    .eq("type", "lodging")
+    .eq("is_published", true)
+    .order("popularity", { ascending: false })
+    .order("name_id", { ascending: true });
+
+  if (error) {
+    console.error("Failed to load published lodging:", error.message);
+    return [];
+  }
+
+  return (data as unknown as Place[]).map(normalizePlace);
+});
+
+export const getPublishedPlacesByIds = cache(
+  async (ids: string[]): Promise<Place[]> => {
+    if (!isSupabaseConfigured() || ids.length === 0) {
+      return [];
+    }
+
+    const supabase = createServerSupabaseClient();
+    const { data, error } = await supabase
+      .from("places")
+      .select(PLACE_COLUMNS)
+      .in("id", ids)
+      .eq("is_published", true);
+
+    if (error) {
+      console.error("Failed to load related places:", error.message);
+      return [];
+    }
+
+    const byId = new Map(
+      (data as unknown as Place[])
+        .map(normalizePlace)
+        .map((place) => [place.id, place]),
+    );
+
+    return ids
+      .map((id) => byId.get(id))
+      .filter((place): place is Place => Boolean(place));
+  },
+);
+
 function getNearestPlaces(
   places: Place[],
   place: Place,

@@ -47,8 +47,18 @@ create table if not exists public.articles (
   body_en text not null,
   cover_image text,
   related_place_ids uuid[] not null default '{}'::uuid[],
-  is_published boolean not null default false
+  is_published boolean not null default false,
+  updated_at timestamptz not null default now()
 );
+
+alter table public.articles
+  add column if not exists updated_at timestamptz not null default now();
+
+drop trigger if exists articles_set_updated_at on public.articles;
+create trigger articles_set_updated_at
+before update on public.articles
+for each row
+execute function public.set_updated_at();
 
 create table if not exists public.itineraries (
   id text primary key default lower(substr(replace(gen_random_uuid()::text, '-', ''), 1, 10)),

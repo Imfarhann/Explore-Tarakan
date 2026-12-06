@@ -39,7 +39,23 @@
     "description": "Mangrove, kuliner kepiting, sejarah Perang Dunia II, dan pulau-pulau sekitar — semuanya dalam satu tempat.",
     "planCta": "Buat Itinerary",
     "exploreCta": "Jelajahi Destinasi",
-    "location": "Tarakan, Kalimantan Utara"
+    "location": "Tarakan, Kalimantan Utara",
+    "sections": {
+      "destinations": {
+        "title": "Destinasi unggulan",
+        "description": "Pilihan destinasi terbit dengan popularitas tertinggi untuk mulai menjelajah Tarakan."
+      },
+      "food": {
+        "title": "Kuliner wajib coba",
+        "description": "Tempat makan terbit yang paling banyak diminati, dari seafood hingga kopi."
+      },
+      "history": {
+        "title": "Sejarah & budaya",
+        "description": "Bacaan singkat tentang sejarah, budaya, dan cerita mangrove Tarakan."
+      },
+      "viewAll": "Lihat semua",
+      "loading": "Memuat pilihan untukmu"
+    }
   },
   "Placeholder": {
     "badge": "Tahap 1",
@@ -340,5 +356,73 @@
       "form": "Memuat form itinerary",
       "result": "Menyusun itinerary"
     }
+  },
+  "Articles": {
+    "meta": {
+      "title": "Sejarah & Budaya Tarakan",
+      "description": "Baca artikel tentang sejarah, budaya, kuliner khas, dan cerita mangrove di Tarakan.",
+      "fallbackTitle": "Artikel tidak ditemukan",
+      "fallbackDescription": "Artikel yang kamu cari belum tersedia atau belum diterbitkan."
+    },
+    "header": {
+      "badge": "Sejarah & Budaya",
+      "title": "Cerita sejarah dan budaya Tarakan",
+      "description": "Artikel pendek tentang sejarah, peninggalan, budaya, kuliner, dan mangrove di Tarakan."
+    },
+    "badge": "Artikel",
+    "loading": "Memuat artikel",
+    "count": "{count, plural, =0 {Belum ada artikel} other {# artikel}}",
+    "updated": "Diperbarui {date}",
+    "readArticle": "Baca artikel",
+    "backToList": "Kembali ke Sejarah & Budaya",
+    "relatedTitle": "Destinasi terkait",
+    "relatedDescription": "Tempat yang berhubungan dengan artikel ini.",
+    "empty": {
+      "title": "Belum ada artikel",
+      "description": "Artikel sejarah dan budaya akan muncul di sini setelah diterbitkan."
+    },
+    "notFound": {
+      "title": "Artikel tidak ditemukan",
+      "description": "Slug yang kamu buka tidak tersedia atau artikel belum diterbitkan. Kembali ke daftar untuk membaca artikel lain.",
+      "back": "Kembali ke Sejarah & Budaya"
+    }
+  },
+  "Practical": {
+    "meta": {
+      "title": "Info Praktis Tarakan",
+      "description": "Panduan praktis berkunjung ke Tarakan: transportasi, kontak penting, tips, dan penginapan."
+    },
+    "header": {
+      "badge": "Info Praktis",
+      "title": "Persiapan sebelum ke Tarakan",
+      "description": "Informasi praktis tentang perjalanan, transportasi lokal, kontak penting, tips, dan penginapan."
+    },
+    "loading": "Memuat info praktis",
+    "lodging": {
+      "badge": "Penginapan",
+      "priceLabel": "Kisaran harga",
+      "maps": "Google Maps"
+    }
+  },
+  "About": {
+    "meta": {
+      "title": "Tentang ExploreTarakan",
+      "description": "Tentang proyek ExploreTarakan, tujuannya, dan cara memberi umpan balik."
+    },
+    "badge": "Tentang",
+    "title": "Tentang ExploreTarakan",
+    "description": "Panduan wisata ringan untuk membantu wisatawan dan warga mengenal Tarakan.",
+    "aboutTitle": "Tentang proyek",
+    "aboutBody": "[ISI: cerita singkat tentang proyek ExploreTarakan, siapa yang mengelola, dan mengapa proyek ini dibuat.]",
+    "goalsTitle": "Tujuan",
+    "goals": [
+      "[ISI: tujuan pertama proyek.]",
+      "[ISI: tujuan kedua proyek.]",
+      "[ISI: tujuan ketiga proyek.]"
+    ],
+    "feedbackTitle": "Umpan balik",
+    "feedbackDescription": "[ISI: jelaskan cara mengirim masukan, koreksi data, atau laporan kesalahan.]",
+    "feedbackCta": "[ISI: tautan formulir umpan balik]",
+    "feedbackNote": "[ISI: catatan tambahan, mis. alamat email atau kanal resmi, dengan sumber.]"
   }
 }
