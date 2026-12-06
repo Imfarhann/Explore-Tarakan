@@ -108,3 +108,31 @@
     @apply bg-crab/30 text-ink;
   }
 }
+
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  header.sticky,
+  footer,
+  [data-print-hide] {
+    display: none !important;
+  }
+
+  .itinerary-day,
+  .itinerary-stop {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a[href]::after {
+    content: "";
+  }
+}

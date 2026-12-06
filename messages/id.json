@@ -214,5 +214,131 @@
       "noResultsTitle": "Tidak ada tempat untuk kategori ini",
       "noResultsDescription": "Pilih kategori lain untuk melihat titik di peta."
     }
+  },
+  "Itinerary": {
+    "meta": {
+      "form": {
+        "title": "Buat Itinerary Perjalanan Tarakan",
+        "description": "Susun rencana perjalanan di Tarakan berdasarkan jumlah hari, minat, budget, dan transportasi."
+      },
+      "result": {
+        "title": "Hasil Itinerary Tarakan",
+        "description": "Rencana perjalanan per hari di Tarakan lengkap dengan jam, jarak, dan waktu tempuh."
+      }
+    },
+    "labels": {
+      "budget": {
+        "hemat": "Hemat",
+        "sedang": "Sedang",
+        "bebas": "Bebas"
+      },
+      "transport": {
+        "motor": "Motor",
+        "mobil": "Mobil",
+        "online": "Ojek/taksi online"
+      }
+    },
+    "form": {
+      "badge": "Itinerary",
+      "title": "Susun itinerary Tarakan",
+      "description": "Pilih jumlah hari, minat, dan budget. Kami akan menyusun rute per hari lengkap dengan jam kunjungan dan waktu makan.",
+      "invalidParams": "Parameter itinerary tidak valid. Kami isi ulang form dengan nilai default, silakan periksa kembali.",
+      "errorsTitle": "Periksa kembali isian berikut:",
+      "requiredHint": "Wajib diisi",
+      "fields": {
+        "days": {
+          "label": "Jumlah hari",
+          "option": "{count} hari"
+        },
+        "interests": {
+          "label": "Minat",
+          "help": "Pilih minimal satu minat."
+        },
+        "budget": {
+          "label": "Budget per orang per hari"
+        },
+        "transport": {
+          "label": "Transportasi"
+        },
+        "startTime": {
+          "label": "Jam mulai"
+        },
+        "people": {
+          "label": "Jumlah orang"
+        },
+        "startDate": {
+          "label": "Tanggal mulai (opsional)",
+          "hint": "Default: hari ini menurut WITA."
+        }
+      },
+      "submit": "Buat itinerary",
+      "validation": {
+        "interests": "Pilih minimal satu minat.",
+        "days": "Pilih jumlah hari antara 1 dan 3.",
+        "startTime": "Masukkan jam mulai yang valid.",
+        "people": "Jumlah orang minimal 1.",
+        "date": "Tanggal mulai tidak valid."
+      }
+    },
+    "result": {
+      "badge": "Hasil itinerary",
+      "title": "Rencana perjalananmu",
+      "summary": {
+        "days": "{count} hari",
+        "date": "Mulai {value}",
+        "interests": "Minat: {value}",
+        "budget": "Budget: {value}",
+        "transport": "Transportasi: {value}",
+        "startTime": "Jam mulai {value}",
+        "people": "{count} orang"
+      },
+      "status": {
+        "ok": "Semua hari sudah terisi penuh.",
+        "partial": "Sebagian hari belum penuh karena kandidat tempat terbatas.",
+        "no_match": "Belum ada tempat yang cocok dengan filtermu."
+      },
+      "warnings": {
+        "NO_MATCH": "Tidak ada tempat yang cocok dengan filter.",
+        "NOT_ENOUGH_CANDIDATES": "Kandidat tempat kurang dari kebutuhan.",
+        "DAY_UNDERFILLED": "Hari {day} hanya memiliki {count} aktivitas.",
+        "HOURS_UNVERIFIED": "Jam buka {place} belum terverifikasi.",
+        "ISLAND_FULL_DAY": "Satu hari dipakai untuk kegiatan pulau penuh."
+      },
+      "day": {
+        "title": "Hari {day}",
+        "totalKm": "Total {km} km",
+        "noStops": "Tidak ada aktivitas pada hari ini."
+      },
+      "stop": {
+        "meal": "Makan",
+        "attraction": "Wisata",
+        "fromPrevious": "{km} km · {minutes} menit dari titik sebelumnya",
+        "unverified": "Jam buka belum terverifikasi",
+        "detail": "Lihat detail",
+        "maps": "Google Maps"
+      },
+      "actions": {
+        "reroll": "Acak ulang",
+        "share": "Bagikan",
+        "print": "Cetak / Simpan PDF",
+        "copied": "Tautan disalin.",
+        "copyFailed": "Tidak bisa menyalin otomatis. Salin tautan dari bilah alamat."
+      },
+      "empty": {
+        "title": "Belum ada itinerary yang cocok",
+        "description": "Coba longgarkan filter minat atau budget, lalu buat itinerary lagi.",
+        "changeFilters": "Ubah filter"
+      },
+      "map": {
+        "title": "Peta ringkas",
+        "description": "Nomor menunjukkan urutan kunjungan pada tiap hari.",
+        "label": "Peta ringkas itinerary"
+      },
+      "loading": "Menyusun itinerary"
+    },
+    "skeleton": {
+      "form": "Memuat form itinerary",
+      "result": "Menyusun itinerary"
+    }
   }
 }

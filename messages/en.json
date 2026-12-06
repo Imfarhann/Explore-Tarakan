@@ -214,5 +214,131 @@
       "noResultsTitle": "No places in this category",
       "noResultsDescription": "Choose another category to see points on the map."
     }
+  },
+  "Itinerary": {
+    "meta": {
+      "form": {
+        "title": "Build a Tarakan Itinerary",
+        "description": "Plan your Tarakan trip by days, interests, budget, and transport."
+      },
+      "result": {
+        "title": "Tarakan Itinerary Result",
+        "description": "A day-by-day Tarakan plan with times, distances, and travel duration."
+      }
+    },
+    "labels": {
+      "budget": {
+        "hemat": "Budget",
+        "sedang": "Mid-range",
+        "bebas": "Unlimited"
+      },
+      "transport": {
+        "motor": "Motorbike",
+        "mobil": "Car",
+        "online": "Ride-hailing"
+      }
+    },
+    "form": {
+      "badge": "Itinerary",
+      "title": "Plan your Tarakan itinerary",
+      "description": "Choose days, interests, and budget. We will build a day-by-day route with visit times and meal stops.",
+      "invalidParams": "The itinerary parameters are invalid. We reset the form to the defaults, please check again.",
+      "errorsTitle": "Please check the following:",
+      "requiredHint": "Required",
+      "fields": {
+        "days": {
+          "label": "Number of days",
+          "option": "{count} days"
+        },
+        "interests": {
+          "label": "Interests",
+          "help": "Select at least one interest."
+        },
+        "budget": {
+          "label": "Budget per person per day"
+        },
+        "transport": {
+          "label": "Transport"
+        },
+        "startTime": {
+          "label": "Start time"
+        },
+        "people": {
+          "label": "Number of people"
+        },
+        "startDate": {
+          "label": "Start date (optional)",
+          "hint": "Default: today in WITA."
+        }
+      },
+      "submit": "Build itinerary",
+      "validation": {
+        "interests": "Select at least one interest.",
+        "days": "Choose between 1 and 3 days.",
+        "startTime": "Enter a valid start time.",
+        "people": "At least 1 person is required.",
+        "date": "The start date is invalid."
+      }
+    },
+    "result": {
+      "badge": "Itinerary result",
+      "title": "Your travel plan",
+      "summary": {
+        "days": "{count} days",
+        "date": "Starts {value}",
+        "interests": "Interests: {value}",
+        "budget": "Budget: {value}",
+        "transport": "Transport: {value}",
+        "startTime": "Start time {value}",
+        "people": "{count} people"
+      },
+      "status": {
+        "ok": "Every day is fully planned.",
+        "partial": "Some days are not full because candidate places are limited.",
+        "no_match": "No places match your filters yet."
+      },
+      "warnings": {
+        "NO_MATCH": "No places match the filters.",
+        "NOT_ENOUGH_CANDIDATES": "There are fewer candidate places than needed.",
+        "DAY_UNDERFILLED": "Day {day} only has {count} activities.",
+        "HOURS_UNVERIFIED": "Opening hours for {place} are not verified.",
+        "ISLAND_FULL_DAY": "One day is used for a full-day island trip."
+      },
+      "day": {
+        "title": "Day {day}",
+        "totalKm": "Total {km} km",
+        "noStops": "No activities for this day."
+      },
+      "stop": {
+        "meal": "Meal",
+        "attraction": "Visit",
+        "fromPrevious": "{km} km · {minutes} min from the previous stop",
+        "unverified": "Opening hours not verified",
+        "detail": "View details",
+        "maps": "Google Maps"
+      },
+      "actions": {
+        "reroll": "Shuffle again",
+        "share": "Share",
+        "print": "Print / Save as PDF",
+        "copied": "Link copied.",
+        "copyFailed": "Could not copy automatically. Copy the link from the address bar."
+      },
+      "empty": {
+        "title": "No itinerary matches yet",
+        "description": "Try loosening the interest or budget filters, then build the itinerary again.",
+        "changeFilters": "Change filters"
+      },
+      "map": {
+        "title": "Route overview",
+        "description": "Numbers show the visit order for each day.",
+        "label": "Itinerary route overview map"
+      },
+      "loading": "Building itinerary"
+    },
+    "skeleton": {
+      "form": "Loading itinerary form",
+      "result": "Building itinerary"
+    }
   }
 }
