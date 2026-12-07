@@ -142,10 +142,12 @@ function printResult(
 
 console.log(`Loaded ${places.length} published places.`);
 
+const now = new Date();
+
 for (const scenario of scenarios) {
   printResult(
     scenario.label,
     scenario.input,
-    generateItinerary(scenario.input, places),
+    generateItinerary(scenario.input, places, now),
   );
 }

@@ -58,7 +58,10 @@ function clampDays(value: number): 1 | 2 | 3 {
   return clamped as 1 | 2 | 3;
 }
 
-function normalizeInput(input: ItineraryInput): NormalizedItineraryInput {
+function normalizeInput(
+  input: ItineraryInput,
+  now: Date,
+): NormalizedItineraryInput {
   const peopleValue = input.people ?? ITINERARY_CONFIG.defaultPeople;
   const seedValue = input.seed ?? ITINERARY_CONFIG.defaultSeed;
   const startTime =
@@ -79,7 +82,7 @@ function normalizeInput(input: ItineraryInput): NormalizedItineraryInput {
       ? input.transport
       : ITINERARY_CONFIG.defaultTransport,
     startTime,
-    startDate: resolveStartDate(input.startDate),
+    startDate: resolveStartDate(input.startDate, now),
     people:
       Number.isFinite(peopleValue) && peopleValue > 0
         ? Math.floor(peopleValue)
@@ -156,8 +159,9 @@ function buildSummaryWarnings(
 export function generateItinerary(
   input: ItineraryInput,
   places: Place[],
+  now: Date,
 ): ItineraryResult {
-  const normalized = normalizeInput(input);
+  const normalized = normalizeInput(input, now);
   const random = mulberry32(normalized.seed);
   const dailyBudget = getDailyBudgetLimit(
     normalized.budget,

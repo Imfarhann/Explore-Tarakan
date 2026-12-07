@@ -1,8 +1,39 @@
 import { describe, expect, it } from "vitest";
 import { generateItinerary } from "./index";
 import { haversineKm } from "./haversine";
+import { resolveStartDate } from "./time";
 import type { ItineraryInput } from "@/types/itinerary";
 import type { OpeningHours, Place } from "@/types/place";
+
+const NOW = new Date("2026-01-01T00:00:00.000Z");
+
+function run(input: ItineraryInput, places: Place[]) {
+  return generateItinerary(input, places, NOW);
+}
+
+describe("resolveStartDate", () => {
+  it("memakai tanggal eksplisit yang valid apa adanya", () => {
+    expect(resolveStartDate("2026-03-10", NOW)).toBe("2026-03-10");
+  });
+
+  it("memakai tanggal hari ini WITA sebelum tengah malam", () => {
+    expect(
+      resolveStartDate(undefined, new Date("2026-03-09T15:59:00.000Z")),
+    ).toBe("2026-03-09");
+  });
+
+  it("berganti hari tepat pada tengah malam WITA (UTC+8)", () => {
+    expect(
+      resolveStartDate(undefined, new Date("2026-03-09T16:00:00.000Z")),
+    ).toBe("2026-03-10");
+  });
+
+  it("mengabaikan tanggal tidak valid dan memakai hari ini WITA", () => {
+    expect(
+      resolveStartDate("2026-02-30", new Date("2026-03-09T16:00:00.000Z")),
+    ).toBe("2026-03-10");
+  });
+});
 
 let sequence = 0;
 
@@ -105,7 +136,7 @@ describe("generateItinerary", () => {
     });
     const unverifiedPlace = makePlace({ id: "unverified" });
 
-    const result = generateItinerary(makeInput(), [
+    const result = run(makeInput(), [
       openPlace,
       closedPlace,
       tooShortPlace,
@@ -142,7 +173,7 @@ describe("generateItinerary", () => {
       opening_hours: { mon: null } as OpeningHours,
     });
 
-    const result = generateItinerary(makeInput({ startDate: "2026-01-05" }), [
+    const result = run(makeInput({ startDate: "2026-01-05" }), [
       closedPlace,
     ]);
 
@@ -157,7 +188,7 @@ describe("generateItinerary", () => {
       opening_hours: { tue: ["09:00", "10:00"] } as OpeningHours,
     });
 
-    const result = generateItinerary(makeInput({ startDate: "2026-01-05" }), [
+    const result = run(makeInput({ startDate: "2026-01-05" }), [
       missingDayPlace,
     ]);
 
@@ -180,17 +211,17 @@ describe("generateItinerary", () => {
 
     const input = makeInput({ seed: 7 });
 
-    expect(generateItinerary(input, places)).toEqual(
-      generateItinerary(input, places),
+    expect(run(input, places)).toEqual(
+      run(input, places),
     );
 
-    const otherSeed = generateItinerary(
+    const otherSeed = run(
       { ...input, seed: 99 },
       places,
     );
 
     expect(otherSeed.status).toBe("ok");
-    expect(otherSeed).not.toEqual(generateItinerary(input, places));
+    expect(otherSeed).not.toEqual(run(input, places));
   });
 
   it("tidak menghasilkan tempat duplikat dalam satu itinerary", () => {
@@ -212,7 +243,7 @@ describe("generateItinerary", () => {
       }),
     );
 
-    const result = generateItinerary(
+    const result = run(
       makeInput({ days: 2 }),
       [...attractions, ...food],
     );
@@ -237,7 +268,7 @@ describe("generateItinerary", () => {
       }),
     );
 
-    const result = generateItinerary(
+    const result = run(
       makeInput({ interests: ["alam", "pulau"] }),
       [island, ...regular],
     );
@@ -272,7 +303,7 @@ describe("generateItinerary", () => {
       }),
     ];
 
-    const result = generateItinerary(
+    const result = run(
       makeInput({ budget: "hemat" }),
       places,
     );
@@ -288,7 +319,7 @@ describe("generateItinerary", () => {
   });
 
   it("mengembalikan no_match tanpa error saat tidak ada kandidat", () => {
-    const result = generateItinerary(makeInput(), []);
+    const result = run(makeInput(), []);
 
     expect(result.status).toBe("no_match");
     expect(result.days).toEqual([]);
@@ -301,7 +332,7 @@ describe("generateItinerary", () => {
       makePlace({ id: "only-2", lat: 3.33, lng: 117.58 }),
     ];
 
-    const result = generateItinerary(makeInput(), places);
+    const result = run(makeInput(), places);
     const ids = allStops(result).map((stop) => stop.placeId);
 
     expect(result.status).toBe("partial");
@@ -337,7 +368,7 @@ describe("generateItinerary", () => {
     );
     const places = [...attractions, ...food];
 
-    const result = generateItinerary(makeInput(), places);
+    const result = run(makeInput(), places);
     const meals = allStops(result).filter(
       (stop) => stop.kind === "meal",
     );
@@ -374,7 +405,7 @@ describe("generateItinerary", () => {
       }),
     );
 
-    const result = generateItinerary(makeInput(), places);
+    const result = run(makeInput(), places);
     const stops = allStops(result);
 
     expect(stops.length).toBeGreaterThan(0);

@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { HomeSections } from "@/components/home/home-sections";
 import { HomeSectionsSkeleton } from "@/components/home/home-skeletons";
 import { ctaClasses, secondaryCtaClasses } from "@/components/layout/button-classes";
+import { Mascot } from "@/components/mascot/mascot";
 import { Link } from "@/i18n/navigation";
 
 type HomePageProps = {
@@ -56,27 +57,18 @@ export default async function HomePage({ params }: HomePageProps) {
             </p>
           </div>
 
-          <div
-            aria-hidden="true"
-            className="relative hidden lg:block"
-          >
-            <div className="relative overflow-hidden rounded-3xl border border-mangrove/10 bg-white/60 p-8 shadow-sm">
-              <div className="absolute top-6 right-6 size-24 rounded-full bg-crab/15" />
-              <div className="absolute bottom-8 left-8 size-32 rounded-full bg-leaf/20" />
-              <div className="relative flex aspect-[4/3] flex-col justify-between rounded-2xl border border-mangrove/10 bg-cream/80 p-6">
-                <div className="flex items-center justify-between">
-                  <span className="size-10 rounded-full bg-mangrove/15" />
-                  <span className="size-3 rounded-full bg-crab" />
-                </div>
-                <div className="space-y-3">
-                  <div className="h-2.5 w-4/5 rounded-full bg-mangrove/25" />
-                  <div className="h-2.5 w-3/5 rounded-full bg-mangrove/15" />
-                  <div className="h-2.5 w-2/3 rounded-full bg-mangrove/10" />
-                </div>
-                <div className="flex items-center gap-2">
-                  <MapPin className="size-4 text-crab" />
-                  <div className="h-2.5 w-24 rounded-full bg-mangrove/20" />
-                </div>
+          <div className="relative flex items-center justify-center">
+            <div className="relative overflow-hidden rounded-3xl border border-mangrove/10 bg-white/60 p-6 shadow-sm sm:p-8">
+              <div
+                aria-hidden="true"
+                className="absolute top-6 right-6 size-24 rounded-full bg-crab/15"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute bottom-8 left-8 size-32 rounded-full bg-leaf/20"
+              />
+              <div className="relative">
+                <Mascot pose="beki-wave" size="lg" priority />
               </div>
             </div>
           </div>

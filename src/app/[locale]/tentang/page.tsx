@@ -1,4 +1,10 @@
-import { ExternalLink, Info, MessageSquare, Target } from "lucide-react";
+import {
+  ExternalLink,
+  Info,
+  MessageSquare,
+  Sprout,
+  Target,
+} from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
@@ -49,6 +55,16 @@ export default async function AboutPage() {
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-ink/70">
             {t("aboutBody")}
+          </p>
+        </article>
+
+        <article className="rounded-3xl border border-mangrove/10 bg-white/60 p-5 shadow-sm sm:p-6">
+          <h2 className="flex items-center gap-2 font-heading text-xl font-bold text-ink">
+            <Sprout className="size-5 text-crab" aria-hidden="true" />
+            {t("originTitle")}
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-ink/70">
+            {t("originBody")}
           </p>
         </article>
 

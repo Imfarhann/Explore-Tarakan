@@ -3,6 +3,20 @@
     "title": "ExploreTarakan — Panduan Wisata Tarakan",
     "description": "Temukan destinasi, kuliner, sejarah, dan itinerary perjalanan di Tarakan, Kalimantan Utara."
   },
+  "Mascot": {
+    "beki-wave": "Beki, bekantan ramah, melambai",
+    "beki-point": "Beki menunjuk arah",
+    "beki-camera": "Beki membawa kamera",
+    "beki-book": "Beki memegang buku",
+    "beki-think": "Beki sedang berpikir",
+    "beki-lost": "Beki tampak bingung",
+    "beki-chat": "Beki siap mengobrol",
+    "kiti-eat": "Kiti membawa sendok dan garpu",
+    "kiti-happy": "Kiti melompat senang",
+    "speech": {
+      "itinerary": "Rute sudah tersusun. Santai dulu, lalu cek detail tiap tempat, ya!"
+    }
+  },
   "Nav": {
     "brand": "ExploreTarakan",
     "primaryLabel": "Navigasi utama",
@@ -414,6 +428,8 @@
     "description": "Panduan wisata ringan untuk membantu wisatawan dan warga mengenal Tarakan.",
     "aboutTitle": "Tentang proyek",
     "aboutBody": "[ISI: cerita singkat tentang proyek ExploreTarakan, siapa yang mengelola, dan mengapa proyek ini dibuat.]",
+    "originTitle": "Asal-usul Beki dan Kiti",
+    "originBody": "[ISI: cerita asal-usul Beki dan Kiti, siapa mereka, dan mengapa mereka menjadi pemandu situs.]",
     "goalsTitle": "Tujuan",
     "goals": [
       "[ISI: tujuan pertama proyek.]",

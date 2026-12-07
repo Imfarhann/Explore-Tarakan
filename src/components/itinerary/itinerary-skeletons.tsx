@@ -1,3 +1,4 @@
+import { Mascot } from "@/components/mascot/mascot";
 import { cn } from "@/lib/utils";
 
 function Bar({ className }: { className?: string }) {
@@ -60,6 +61,7 @@ export function ItineraryResultSkeleton({ label }: { label: string }) {
       className="mx-auto w-full max-w-5xl px-4 py-12 sm:px-6 sm:py-16"
     >
       <span className="sr-only">{label}</span>
+      <Mascot pose="beki-think" size="sm" />
       <Bar className="h-6 w-28 rounded-full" />
       <Bar className="mt-4 h-9 w-1/2" />
       <Bar className="mt-3 h-4 w-full" />

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { ItineraryResultView } from "@/components/itinerary/itinerary-result-view";
 import { ItineraryResultSkeleton } from "@/components/itinerary/itinerary-skeletons";
@@ -65,12 +66,15 @@ async function ItineraryResultContent({
     redirect(`/${locale}/itinerary?invalid=1`);
   }
 
+  await connection();
+  const now = new Date();
+
   const [attractions, food] = await Promise.all([
     getPublishedAttractions(),
     getPublishedFood(),
   ]);
   const places = [...attractions, ...food];
-  const result = generateItinerary(parsed.input, places);
+  const result = generateItinerary(parsed.input, places, now);
 
   return (
     <ItineraryResultView

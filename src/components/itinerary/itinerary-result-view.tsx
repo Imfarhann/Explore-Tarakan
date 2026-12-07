@@ -9,6 +9,8 @@ import {
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
+import { Mascot } from "@/components/mascot/mascot";
+import { SpeechBubble } from "@/components/mascot/speech-bubble";
 import { isValidCoordinate } from "@/lib/itinerary/haversine";
 import { toItineraryQuery } from "@/lib/itinerary/url";
 import { pickLocalized } from "@/lib/localized";
@@ -92,6 +94,10 @@ export async function ItineraryResultView({
     locale,
     namespace: "Common.categories",
   });
+  const tMascot = await getTranslations({
+    locale,
+    namespace: "Mascot",
+  });
 
   const placeMap = new Map(places.map((place) => [place.id, place]));
 
@@ -168,6 +174,17 @@ export async function ItineraryResultView({
   const hasStops = result.days.some((day) => day.stops.length > 0);
   const showEmpty = result.status === "no_match" || !hasStops;
 
+  let firstMealKey: string | null = null;
+
+  for (const day of result.days) {
+    const mealIndex = day.stops.findIndex((stop) => stop.kind === "meal");
+
+    if (mealIndex !== -1) {
+      firstMealKey = `${day.day}-${mealIndex}`;
+      break;
+    }
+  }
+
   return (
     <div className="mx-auto w-full max-w-5xl px-4 pb-16 sm:px-6">
       <header className="pt-12 sm:pt-16">
@@ -207,6 +224,15 @@ export async function ItineraryResultView({
             {t("summary.people", { count: input.people ?? 1 })}
           </SummaryChip>
         </div>
+
+        {!showEmpty ? (
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            <Mascot pose="beki-point" size="sm" />
+            <SpeechBubble className="max-w-sm">
+              {tMascot("speech.itinerary")}
+            </SpeechBubble>
+          </div>
+        ) : null}
       </header>
 
       <div className="mt-6">
@@ -241,9 +267,7 @@ export async function ItineraryResultView({
 
       {showEmpty ? (
         <div className="mt-8 flex flex-col items-center rounded-3xl border border-dashed border-mangrove/20 bg-white/60 px-6 py-14 text-center">
-          <span className="grid size-14 place-items-center rounded-full bg-mangrove/10 text-mangrove">
-            <MapPin className="size-6" aria-hidden="true" />
-          </span>
+          <Mascot pose="beki-lost" size="sm" />
           <h2 className="mt-4 font-heading text-xl font-semibold text-ink">
             {t("empty.title")}
           </h2>
@@ -377,6 +401,12 @@ export async function ItineraryResultView({
                               {t("stop.maps")}
                             </a>
                           </div>
+
+                          {firstMealKey === `${day.day}-${index}` ? (
+                            <div className="mt-3 flex justify-end">
+                              <Mascot pose="kiti-happy" size="sm" />
+                            </div>
+                          ) : null}
                         </li>
                       );
                     })}

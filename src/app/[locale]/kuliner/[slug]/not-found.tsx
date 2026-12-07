@@ -1,5 +1,5 @@
-import { UtensilsCrossed } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { Mascot } from "@/components/mascot/mascot";
 import { Link } from "@/i18n/navigation";
 
 export default async function FoodNotFound() {
@@ -7,9 +7,7 @@ export default async function FoodNotFound() {
 
   return (
     <section className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-4 py-20 text-center sm:px-6">
-      <span className="grid size-14 place-items-center rounded-full bg-crab/15 text-crab">
-        <UtensilsCrossed className="size-6" aria-hidden="true" />
-      </span>
+      <Mascot pose="beki-lost" size="sm" />
 
       <h1 className="mt-6 font-heading text-3xl font-bold text-ink">
         {t("title")}

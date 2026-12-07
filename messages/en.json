@@ -3,6 +3,20 @@
     "title": "ExploreTarakan — Tarakan Travel Guide",
     "description": "Find destinations, food, history, and travel itineraries in Tarakan, North Kalimantan."
   },
+  "Mascot": {
+    "beki-wave": "Beki the friendly proboscis monkey waving",
+    "beki-point": "Beki pointing the way",
+    "beki-camera": "Beki holding a camera",
+    "beki-book": "Beki holding a book",
+    "beki-think": "Beki thinking",
+    "beki-lost": "Beki looking confused",
+    "beki-chat": "Beki ready to chat",
+    "kiti-eat": "Kiti holding a spoon and fork",
+    "kiti-happy": "Kiti jumping happily",
+    "speech": {
+      "itinerary": "Your route is ready. Take a breath, then check each place's details!"
+    }
+  },
   "Nav": {
     "brand": "ExploreTarakan",
     "primaryLabel": "Main navigation",
@@ -414,6 +428,8 @@
     "description": "A lightweight travel guide to help travellers and locals discover Tarakan.",
     "aboutTitle": "About the project",
     "aboutBody": "[FILL IN: a short story about the ExploreTarakan project, who runs it, and why it was created.]",
+    "originTitle": "The origin of Beki and Kiti",
+    "originBody": "[FILL IN: the origin story of Beki and Kiti, who they are, and why they became the site's guides.]",
     "goalsTitle": "Goals",
     "goals": [
       "[FILL IN: first goal of the project.]",

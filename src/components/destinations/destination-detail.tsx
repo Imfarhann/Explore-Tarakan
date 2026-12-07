@@ -15,6 +15,7 @@ import { getPlaceHref } from "@/lib/place-links";
 import { getDestinationDetail, hasValidCoordinates } from "@/lib/places";
 import { cn } from "@/lib/utils";
 import { PlaceMiniMap } from "@/components/map/place-mini-map";
+import { Mascot } from "@/components/mascot/mascot";
 import { CategoryBadge } from "./category-badge";
 import { PlaceImage } from "./place-image";
 import {
@@ -219,6 +220,10 @@ export async function DestinationDetailView({
                 {t("mapsButton")}
               </a>
             ) : null}
+
+            <div className="mt-5 flex justify-center">
+              <Mascot pose="beki-camera" size="sm" />
+            </div>
           </div>
         </aside>
       </div>

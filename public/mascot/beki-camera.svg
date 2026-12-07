@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img">
+  <title>beki-camera</title>
+  <rect width="240" height="240" rx="40" fill="#FFF8EC"/>
+  <circle cx="120" cy="100" r="58" fill="#1F5E3B"/>
+  <circle cx="120" cy="100" r="38" fill="#7BB661"/>
+  <rect x="176" y="46" width="40" height="28" rx="8" fill="#F28C28"/>
+  <circle cx="196" cy="60" r="8" fill="#FFF8EC"/>
+  <rect x="48" y="176" width="144" height="40" rx="20" fill="#1F5E3B"/>
+  <text x="120" y="202" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#FFF8EC">beki-camera</text>
+</svg>

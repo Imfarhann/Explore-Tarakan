@@ -59,7 +59,7 @@ function isDateString(value: string | undefined): value is string {
 
 export function resolveStartDate(
   startDate: string | undefined,
-  now: Date = new Date(),
+  now: Date,
 ): string {
   if (isDateString(startDate)) {
     return startDate;

@@ -2,8 +2,10 @@
 
 import { AlertCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { ctaClasses } from "@/components/layout/button-classes";
+import { Mascot } from "@/components/mascot/mascot";
+import { resolveStartDate } from "@/lib/itinerary/time";
 import { cn } from "@/lib/utils";
 import type {
   BudgetTier,
@@ -47,7 +49,6 @@ function isValidDate(value: string): boolean {
 type ItineraryFormProps = {
   actionPath: string;
   initialInput: ItineraryInput;
-  defaultDate: string;
   showInvalidParams: boolean;
 };
 
@@ -63,7 +64,6 @@ function optionClasses(selected: boolean): string {
 export function ItineraryForm({
   actionPath,
   initialInput,
-  defaultDate,
   showInvalidParams,
 }: ItineraryFormProps) {
   const t = useTranslations("Itinerary.form");
@@ -80,10 +80,20 @@ export function ItineraryForm({
   );
   const [startTime, setStartTime] = useState(initialInput.startTime);
   const [people, setPeople] = useState(String(initialInput.people ?? 1));
-  const [startDate, setStartDate] = useState(
-    initialInput.startDate ?? defaultDate,
-  );
+  const [startDate, setStartDate] = useState(initialInput.startDate ?? "");
   const [errors, setErrors] = useState<string[]>([]);
+
+  useEffect(() => {
+    if (initialInput.startDate) {
+      return;
+    }
+
+    const frame = window.requestAnimationFrame(() => {
+      setStartDate(resolveStartDate(undefined, new Date()));
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [initialInput.startDate]);
 
   function toggleInterest(interest: Interest) {
     setInterests((previous) =>
@@ -132,16 +142,23 @@ export function ItineraryForm({
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 pb-16 sm:px-6">
-      <header className="pt-12 sm:pt-16">
-        <span className="inline-flex items-center rounded-full border border-mangrove/15 bg-white/70 px-3 py-1.5 text-xs font-semibold tracking-wider text-mangrove uppercase">
-          {t("badge")}
-        </span>
-        <h1 className="mt-4 font-heading text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-          {t("title")}
-        </h1>
-        <p className="mt-3 max-w-2xl text-pretty text-base leading-relaxed text-ink/70">
-          {t("description")}
-        </p>
+      <header className="grid gap-4 pt-12 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start sm:pt-16">
+        <div className="min-w-0">
+          <span className="inline-flex items-center rounded-full border border-mangrove/15 bg-white/70 px-3 py-1.5 text-xs font-semibold tracking-wider text-mangrove uppercase">
+            {t("badge")}
+          </span>
+          <h1 className="mt-4 font-heading text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+            {t("title")}
+          </h1>
+          <p className="mt-3 max-w-2xl text-pretty text-base leading-relaxed text-ink/70">
+            {t("description")}
+          </p>
+        </div>
+        <Mascot
+          pose="beki-think"
+          size="sm"
+          className="justify-self-start sm:justify-self-end"
+        />
       </header>
 
       <form

@@ -3,7 +3,6 @@ import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { ItineraryForm } from "@/components/itinerary/itinerary-form";
 import { ItineraryFormSkeleton } from "@/components/itinerary/itinerary-skeletons";
-import { resolveStartDate } from "@/lib/itinerary/time";
 import {
   getDefaultItineraryInput,
   hasItineraryParams,
@@ -63,13 +62,11 @@ async function ItineraryFormContent({
     invalidFlag === "1" || (hasParams && !parsed.ok);
   const initialInput =
     hasParams && parsed.ok ? parsed.input : getDefaultItineraryInput();
-  const defaultDate = resolveStartDate(undefined);
 
   return (
     <ItineraryForm
       actionPath={`/${locale}/itinerary/result`}
       initialInput={initialInput}
-      defaultDate={defaultDate}
       showInvalidParams={showInvalidParams}
     />
   );
