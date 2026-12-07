@@ -97,7 +97,12 @@ export async function HomeSections({ params }: HomeSectionsProps) {
         >
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {featuredAttractions.map((place) => (
-              <DestinationCard key={place.id} place={place} locale={locale} />
+              <DestinationCard
+                key={place.id}
+                place={place}
+                locale={locale}
+                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+              />
             ))}
           </div>
         </HomeSection>
@@ -115,7 +120,12 @@ export async function HomeSections({ params }: HomeSectionsProps) {
         >
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {featuredFood.map((place) => (
-              <FoodCard key={place.id} place={place} locale={locale} />
+              <FoodCard
+                key={place.id}
+                place={place}
+                locale={locale}
+                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+              />
             ))}
           </div>
         </HomeSection>

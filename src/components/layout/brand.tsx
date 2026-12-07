@@ -1,22 +1,19 @@
 import { Leaf } from "lucide-react";
-import { useTranslations } from "next-intl";
+import NextLink from "next/link";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
 type BrandProps = {
   className?: string;
   tone?: "dark" | "light";
+  label: string;
+  href?: string;
 };
 
-export function Brand({ className, tone = "dark" }: BrandProps) {
-  const t = useTranslations("Nav");
-
-  return (
-    <Link
-      href="/"
-      aria-label={t("brand")}
-      className={cn("inline-flex min-w-0 items-center gap-2", className)}
-    >
+export function Brand({ className, tone = "dark", label, href }: BrandProps) {
+  const classes = cn("inline-flex min-w-0 items-center gap-2", className);
+  const content = (
+    <>
       <span
         className={cn(
           "grid size-9 shrink-0 place-items-center rounded-full",
@@ -31,8 +28,22 @@ export function Brand({ className, tone = "dark" }: BrandProps) {
           tone === "dark" ? "text-mangrove" : "text-cream",
         )}
       >
-        {t("brand")}
+        {label}
       </span>
+    </>
+  );
+
+  if (href) {
+    return (
+      <NextLink href={href} aria-label={label} className={classes}>
+        {content}
+      </NextLink>
+    );
+  }
+
+  return (
+    <Link href="/" aria-label={label} className={classes}>
+      {content}
     </Link>
   );
 }

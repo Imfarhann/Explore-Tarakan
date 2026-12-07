@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { PracticalContent } from "@/components/practical/practical-content";
 import { PracticalSkeleton } from "@/components/practical/practical-skeleton";
+import { buildAlternates } from "@/lib/site";
 
 type PracticalInfoPageProps = {
   params: Promise<{ locale: string }>;
@@ -18,6 +19,7 @@ export async function generateMetadata({
   return {
     title: t("title"),
     description: t("description"),
+    alternates: buildAlternates(locale, "/info-praktis"),
     openGraph: {
       title: t("title"),
       description: t("description"),

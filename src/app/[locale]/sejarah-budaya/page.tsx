@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { ArticleExplorer } from "@/components/articles/article-explorer";
 import { ArticleListSkeleton } from "@/components/articles/article-skeletons";
 import { Mascot } from "@/components/mascot/mascot";
+import { buildAlternates } from "@/lib/site";
 
 type HistoryPageProps = {
   params: Promise<{ locale: string }>;
@@ -19,6 +20,7 @@ export async function generateMetadata({
   return {
     title: t("title"),
     description: t("description"),
+    alternates: buildAlternates(locale, "/sejarah-budaya"),
     openGraph: {
       title: t("title"),
       description: t("description"),

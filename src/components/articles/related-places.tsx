@@ -23,7 +23,7 @@ export async function RelatedPlaces({ places, locale }: RelatedPlacesProps) {
       <h2 className="font-heading text-xl font-bold text-ink">
         {t("relatedTitle")}
       </h2>
-      <p className="mt-1 text-sm leading-relaxed text-ink/60">
+      <p className="mt-1 text-sm leading-relaxed text-ink/70">
         {t("relatedDescription")}
       </p>
 

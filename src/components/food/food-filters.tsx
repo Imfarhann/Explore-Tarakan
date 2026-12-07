@@ -41,7 +41,7 @@ export async function FoodFilters({
   return (
     <div className="space-y-4">
       <div>
-        <p className="text-xs font-semibold tracking-wide text-ink/55 uppercase">
+        <p className="text-xs font-semibold tracking-wide text-ink/70 uppercase">
           {t("filters.typeLabel")}
         </p>
         <nav
@@ -84,7 +84,7 @@ export async function FoodFilters({
       </div>
 
       <div>
-        <p className="text-xs font-semibold tracking-wide text-ink/55 uppercase">
+        <p className="text-xs font-semibold tracking-wide text-ink/70 uppercase">
           {t("filters.priceLabel")}
         </p>
         <nav

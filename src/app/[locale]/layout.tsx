@@ -44,6 +44,9 @@ export async function generateMetadata({
     ),
     title: t("title"),
     description: t("description"),
+    twitter: {
+      card: "summary_large_image",
+    },
   };
 }
 
@@ -72,7 +75,7 @@ export default async function LocaleLayout({
           <main id="main-content" className="flex flex-1 flex-col">
             {children}
           </main>
-          <Footer />
+          <Footer locale={locale} />
         </NextIntlClientProvider>
       </body>
     </html>

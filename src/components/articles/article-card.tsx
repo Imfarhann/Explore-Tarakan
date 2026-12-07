@@ -42,7 +42,7 @@ export async function ArticleCard({
 
         <div className="flex flex-1 flex-col p-4 sm:p-5">
           {updated ? (
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink/55">
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink/70">
               <CalendarDays className="size-3.5 text-crab" aria-hidden="true" />
               {t("updated", { date: updated })}
             </span>

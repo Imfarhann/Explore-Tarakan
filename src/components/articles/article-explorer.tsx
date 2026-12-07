@@ -34,7 +34,7 @@ export async function ArticleExplorer({ params }: ArticleExplorerProps) {
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6">
-      <p className="text-sm font-medium text-ink/60">
+      <p className="text-sm font-medium text-ink/70">
         {t("count", { count: articles.length })}
       </p>
 

@@ -190,7 +190,7 @@ export async function DestinationDetailView({
 
             <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-mangrove/10 pt-5">
               <div>
-                <dt className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-ink/55 uppercase">
+                <dt className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-ink/70 uppercase">
                   <Ticket className="size-3.5 text-crab" aria-hidden="true" />
                   {t("ticketTitle")}
                 </dt>
@@ -199,7 +199,7 @@ export async function DestinationDetailView({
                 </dd>
               </div>
               <div>
-                <dt className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-ink/55 uppercase">
+                <dt className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-ink/70 uppercase">
                   <Timer className="size-3.5 text-crab" aria-hidden="true" />
                   {t("durationTitle")}
                 </dt>
@@ -269,7 +269,7 @@ export async function DestinationDetailView({
                     <h3 className="mt-1 line-clamp-2 font-heading text-sm font-semibold text-ink">
                       {nearbyName}
                     </h3>
-                    <p className="mt-2 inline-flex items-center gap-1 text-xs text-ink/60">
+                    <p className="mt-2 inline-flex items-center gap-1 text-xs text-ink/70">
                       <Navigation
                         className="size-3.5 text-crab"
                         aria-hidden="true"

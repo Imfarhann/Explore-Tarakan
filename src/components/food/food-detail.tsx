@@ -244,7 +244,7 @@ export async function FoodDetailView({ params }: FoodDetailViewProps) {
             <OpeningHoursList place={place} locale={locale} />
 
             <div className="mt-5 border-t border-mangrove/10 pt-5">
-              <p className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-ink/55 uppercase">
+              <p className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-ink/70 uppercase">
                 <Wallet className="size-3.5 text-crab" aria-hidden="true" />
                 {t("priceTitle")}
               </p>
@@ -309,7 +309,7 @@ export async function FoodDetailView({ params }: FoodDetailViewProps) {
                     <h3 className="mt-1 line-clamp-2 font-heading text-sm font-semibold text-ink">
                       {nearbyName}
                     </h3>
-                    <p className="mt-2 inline-flex items-center gap-1 text-xs text-ink/60">
+                    <p className="mt-2 inline-flex items-center gap-1 text-xs text-ink/70">
                       <Navigation
                         className="size-3.5 text-crab"
                         aria-hidden="true"

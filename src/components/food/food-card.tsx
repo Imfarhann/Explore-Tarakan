@@ -11,9 +11,10 @@ import { PriceLabel } from "@/components/destinations/place-meta";
 type FoodCardProps = {
   place: Place;
   locale: string;
+  sizes?: string;
 };
 
-export async function FoodCard({ place, locale }: FoodCardProps) {
+export async function FoodCard({ place, locale, sizes }: FoodCardProps) {
   const t = await getTranslations({ locale, namespace: "Food" });
   const name =
     pickLocalized(place.name_id, place.name_en, locale) || place.slug;
@@ -29,6 +30,7 @@ export async function FoodCard({ place, locale }: FoodCardProps) {
           <PlaceImage
             src={place.cover_image}
             alt={name}
+            sizes={sizes}
             className="transition-transform duration-500 group-hover:scale-105"
           />
         </div>

@@ -297,7 +297,7 @@ export async function ItineraryResultView({
                     <h2 className="font-heading text-xl font-bold text-ink">
                       {t("day.title", { day: day.day })}
                     </h2>
-                    <p className="text-sm text-ink/60">
+                    <p className="text-sm text-ink/70">
                       {formatDayDate(day.date, locale)}
                     </p>
                   </div>
@@ -339,9 +339,9 @@ export async function ItineraryResultView({
                             ) : null}
 
                             {stop.kind === "meal" ? (
-                              <span className="inline-flex items-center gap-1 rounded-full bg-crab/15 px-2.5 py-1 font-semibold text-crab">
+                              <span className="inline-flex items-center gap-1 rounded-full bg-crab/15 px-2.5 py-1 font-semibold text-ink">
                                 <Utensils
-                                  className="size-3.5"
+                                  className="size-3.5 text-crab"
                                   aria-hidden="true"
                                 />
                                 {t("stop.meal")}
@@ -363,7 +363,7 @@ export async function ItineraryResultView({
                             {name}
                           </h3>
 
-                          <p className="mt-1 flex items-center gap-1.5 text-xs text-ink/60">
+                          <p className="mt-1 flex items-center gap-1.5 text-xs text-ink/70">
                             <Route
                               className="size-3.5 text-crab"
                               aria-hidden="true"
@@ -412,7 +412,7 @@ export async function ItineraryResultView({
                     })}
                   </ol>
                 ) : (
-                  <p className="mt-4 rounded-2xl border border-dashed border-mangrove/20 bg-white/60 px-4 py-6 text-center text-sm text-ink/60">
+                  <p className="mt-4 rounded-2xl border border-dashed border-mangrove/20 bg-white/60 px-4 py-6 text-center text-sm text-ink/70">
                     {t("day.noStops")}
                   </p>
                 )}
@@ -428,7 +428,7 @@ export async function ItineraryResultView({
               <h2 className="font-heading text-xl font-bold text-ink">
                 {t("map.title")}
               </h2>
-              <p className="mt-1 text-sm text-ink/60">
+              <p className="mt-1 text-sm text-ink/70">
                 {t("map.description")}
               </p>
               <div className="mt-3">

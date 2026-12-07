@@ -67,7 +67,7 @@ export async function OpeningHoursList({ place, locale }: PlaceMetaProps) {
           key={day}
           className="flex items-center justify-between gap-4 py-2.5 text-sm"
         >
-          <dt className="text-ink/60">{tDays(day)}</dt>
+          <dt className="text-ink/70">{tDays(day)}</dt>
           <dd className="font-medium text-ink">
             {range ? `${range[0]}\u2013${range[1]}` : t("closed")}
           </dd>

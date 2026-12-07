@@ -72,14 +72,14 @@ export function MapExperience({ places, locale }: MapExperienceProps) {
             <h1 className="font-heading text-xl font-bold text-ink sm:text-2xl">
               {t("title")}
             </h1>
-            <p className="mt-0.5 max-w-xl text-xs text-ink/60 sm:text-sm">
+            <p className="mt-0.5 max-w-xl text-xs text-ink/70 sm:text-sm">
               {t("subtitle")}
             </p>
           </div>
 
           <p
             aria-live="polite"
-            className="text-xs font-medium text-ink/60"
+            className="text-xs font-medium text-ink/70"
           >
             {t("resultsCount", { count: filteredPlaces.length })}
           </p>

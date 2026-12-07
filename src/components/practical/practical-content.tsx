@@ -62,7 +62,7 @@ export async function PracticalContent({ params }: PracticalContentProps) {
             ))}
           </div>
         ) : (
-          <p className="mt-4 rounded-2xl border border-dashed border-mangrove/20 bg-white/60 px-4 py-6 text-center text-sm text-ink/60">
+          <p className="mt-4 rounded-2xl border border-dashed border-mangrove/20 bg-white/60 px-4 py-6 text-center text-sm text-ink/70">
             {content.lodging.empty}
           </p>
         )}

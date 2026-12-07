@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { FoodExplorer } from "@/components/food/food-explorer";
 import { FoodExplorerSkeleton } from "@/components/food/food-skeletons";
 import { Mascot } from "@/components/mascot/mascot";
+import { buildAlternates } from "@/lib/site";
 
 type FoodPageProps = {
   params: Promise<{ locale: string }>;
@@ -20,6 +21,7 @@ export async function generateMetadata({
   return {
     title: t("title"),
     description: t("description"),
+    alternates: buildAlternates(locale, "/kuliner"),
     openGraph: {
       title: t("title"),
       description: t("description"),

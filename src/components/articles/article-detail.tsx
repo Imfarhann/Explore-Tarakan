@@ -43,7 +43,7 @@ export async function ArticleDetailView({ params }: ArticleDetailViewProps) {
         </h1>
 
         {updated ? (
-          <p className="mt-3 inline-flex items-center gap-1.5 text-sm text-ink/55">
+          <p className="mt-3 inline-flex items-center gap-1.5 text-sm text-ink/70">
             <CalendarDays className="size-4 text-crab" aria-hidden="true" />
             {t("updated", { date: updated })}
           </p>

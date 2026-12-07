@@ -65,7 +65,7 @@ export function FoodSearchForm({
           value={value}
           onChange={(event) => setValue(event.target.value)}
           placeholder={t("searchPlaceholder")}
-          className="h-11 w-full rounded-full border border-mangrove/15 bg-white pr-4 pl-10 text-sm text-ink transition-colors placeholder:text-ink/40 focus:border-mangrove focus:ring-2 focus:ring-mangrove/20 focus:outline-none"
+          className="h-11 w-full rounded-full border border-mangrove/15 bg-white pr-4 pl-10 text-sm text-ink transition-colors placeholder:text-ink/70 focus:border-mangrove focus:ring-2 focus:ring-mangrove/20 focus:outline-none"
         />
       </div>
 

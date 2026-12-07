@@ -1,4 +1,5 @@
 import { ArrowRight, Compass, MapPin } from "lucide-react";
+import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { HomeSections } from "@/components/home/home-sections";
@@ -6,10 +7,21 @@ import { HomeSectionsSkeleton } from "@/components/home/home-skeletons";
 import { ctaClasses, secondaryCtaClasses } from "@/components/layout/button-classes";
 import { Mascot } from "@/components/mascot/mascot";
 import { Link } from "@/i18n/navigation";
+import { buildAlternates } from "@/lib/site";
 
 type HomePageProps = {
   params: Promise<{ locale: string }>;
 };
+
+export async function generateMetadata({
+  params,
+}: Pick<HomePageProps, "params">): Promise<Metadata> {
+  const { locale } = await params;
+
+  return {
+    alternates: buildAlternates(locale, "/"),
+  };
+}
 
 export default async function HomePage({ params }: HomePageProps) {
   const t = await getTranslations("Home");
@@ -51,7 +63,7 @@ export default async function HomePage({ params }: HomePageProps) {
               </Link>
             </div>
 
-            <p className="mt-6 flex items-center gap-1.5 text-xs text-ink/55">
+            <p className="mt-6 flex items-center gap-1.5 text-xs text-ink/70">
               <MapPin className="size-3.5 text-mangrove" aria-hidden="true" />
               {t("location")}
             </p>

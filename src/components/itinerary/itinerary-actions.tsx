@@ -107,7 +107,7 @@ export function ItineraryActions({ input }: { input: ItineraryInput }) {
         </button>
       </div>
 
-      <p aria-live="polite" className="mt-2 min-h-5 text-xs text-ink/60">
+      <p aria-live="polite" className="mt-2 min-h-5 text-xs text-ink/70">
         {status}
       </p>
     </div>

@@ -218,11 +218,11 @@ export function ItineraryForm({
         <fieldset>
           <legend className="font-heading text-sm font-semibold text-ink">
             {t("fields.interests.label")}
-            <span className="ml-1 text-xs font-normal text-ink/50">
+            <span className="ml-1 text-xs font-normal text-ink/70">
               ({t("requiredHint")})
             </span>
           </legend>
-          <p className="mt-1 text-xs text-ink/60">
+          <p className="mt-1 text-xs text-ink/70">
             {t("fields.interests.help")}
           </p>
           <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -349,7 +349,7 @@ export function ItineraryForm({
             />
             <p
               id="itinerary-start-date-hint"
-              className="mt-1 text-xs text-ink/55"
+              className="mt-1 text-xs text-ink/70"
             >
               {t("fields.startDate.hint")}
             </p>

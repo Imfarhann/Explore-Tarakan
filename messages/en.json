@@ -3,6 +3,17 @@
     "title": "ExploreTarakan — Tarakan Travel Guide",
     "description": "Find destinations, food, history, and travel itineraries in Tarakan, North Kalimantan."
   },
+  "NotFound": {
+    "meta": {
+      "title": "Page not found",
+      "description": "The page you are looking for is not available on ExploreTarakan."
+    },
+    "badge": "404",
+    "title": "Page not found",
+    "description": "The link you opened may be incorrect or the page has moved. Return home or explore destinations.",
+    "home": "Back to home",
+    "destinations": "Explore destinations"
+  },
   "Mascot": {
     "beki-wave": "Beki the friendly proboscis monkey waving",
     "beki-point": "Beki pointing the way",

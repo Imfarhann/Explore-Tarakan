@@ -6,8 +6,10 @@ import { ArticleDetailView } from "@/components/articles/article-detail";
 import { ArticleDetailSkeleton } from "@/components/articles/article-skeletons";
 import { Link } from "@/i18n/navigation";
 import { getArticleDetail } from "@/lib/articles";
+import { getUsableCoverImage } from "@/lib/images";
 import { pickLocalized } from "@/lib/localized";
 import { getMarkdownExcerpt } from "@/lib/markdown";
+import { buildAlternates } from "@/lib/site";
 
 type ArticlePageProps = {
   params: Promise<{ locale: string; slug: string }>;
@@ -24,6 +26,7 @@ export async function generateMetadata({
     return {
       title: t("meta.fallbackTitle"),
       description: t("meta.fallbackDescription"),
+      alternates: buildAlternates(locale, `/sejarah-budaya/${slug}`),
     };
   }
 
@@ -32,18 +35,22 @@ export async function generateMetadata({
   const body = pickLocalized(article.body_id, article.body_en, locale);
   const description =
     getMarkdownExcerpt(body, 160) || t("meta.fallbackDescription");
+  const coverImage = getUsableCoverImage(article.cover_image);
+  const openGraph: NonNullable<Metadata["openGraph"]> = {
+    title,
+    description,
+    type: "article",
+  };
+
+  if (coverImage) {
+    openGraph.images = [{ url: coverImage, alt: title }];
+  }
 
   return {
     title,
     description,
-    openGraph: {
-      title,
-      description,
-      type: "article",
-      images: article.cover_image
-        ? [{ url: article.cover_image, alt: title }]
-        : undefined,
-    },
+    alternates: buildAlternates(locale, `/sejarah-budaya/${slug}`),
+    openGraph,
   };
 }
 

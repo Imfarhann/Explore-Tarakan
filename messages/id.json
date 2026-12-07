@@ -3,6 +3,17 @@
     "title": "ExploreTarakan — Panduan Wisata Tarakan",
     "description": "Temukan destinasi, kuliner, sejarah, dan itinerary perjalanan di Tarakan, Kalimantan Utara."
   },
+  "NotFound": {
+    "meta": {
+      "title": "Halaman tidak ditemukan",
+      "description": "Halaman yang kamu cari tidak tersedia di ExploreTarakan."
+    },
+    "badge": "404",
+    "title": "Halaman tidak ditemukan",
+    "description": "Tautan yang kamu buka mungkin salah atau halaman ini sudah dipindahkan. Coba kembali ke beranda atau jelajahi destinasi.",
+    "home": "Kembali ke beranda",
+    "destinations": "Jelajahi destinasi"
+  },
   "Mascot": {
     "beki-wave": "Beki, bekantan ramah, melambai",
     "beki-point": "Beki menunjuk arah",

@@ -11,6 +11,7 @@ import {
   getPublishedAttractions,
   getPublishedFood,
 } from "@/lib/places";
+import { buildAlternates } from "@/lib/site";
 
 type ItineraryResultPageProps = {
   params: Promise<{ locale: string }>;
@@ -29,6 +30,11 @@ export async function generateMetadata({
   return {
     title: t("title"),
     description: t("description"),
+    alternates: buildAlternates(locale, "/itinerary/result"),
+    robots: {
+      index: false,
+      follow: false,
+    },
     openGraph: {
       title: t("title"),
       description: t("description"),

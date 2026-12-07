@@ -10,11 +10,13 @@ import { DurationLabel, PriceLabel } from "./place-meta";
 type DestinationCardProps = {
   place: Place;
   locale: string;
+  sizes?: string;
 };
 
 export async function DestinationCard({
   place,
   locale,
+  sizes,
 }: DestinationCardProps) {
   const t = await getTranslations({ locale, namespace: "Destinations" });
   const name =
@@ -31,6 +33,7 @@ export async function DestinationCard({
           <PlaceImage
             src={place.cover_image}
             alt={name}
+            sizes={sizes}
             className="transition-transform duration-500 group-hover:scale-105"
           />
         </div>

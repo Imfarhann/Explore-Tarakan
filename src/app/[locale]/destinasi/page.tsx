@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { DestinationExplorer } from "@/components/destinations/destination-explorer";
 import { DestinationExplorerSkeleton } from "@/components/destinations/destination-skeletons";
+import { buildAlternates } from "@/lib/site";
 
 type DestinationsPageProps = {
   params: Promise<{ locale: string }>;
@@ -19,6 +20,7 @@ export async function generateMetadata({
   return {
     title: t("title"),
     description: t("description"),
+    alternates: buildAlternates(locale, "/destinasi"),
     openGraph: {
       title: t("title"),
       description: t("description"),

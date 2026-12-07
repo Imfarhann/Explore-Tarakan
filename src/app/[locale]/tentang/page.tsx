@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { buildAlternates } from "@/lib/site";
 
 type AboutPageProps = {
   params: Promise<{ locale: string }>;
@@ -21,6 +22,7 @@ export async function generateMetadata({
   return {
     title: t("title"),
     description: t("description"),
+    alternates: buildAlternates(locale, "/tentang"),
     openGraph: {
       title: t("title"),
       description: t("description"),
@@ -98,7 +100,7 @@ export default async function AboutPage() {
             {t("feedbackCta")}
             <ExternalLink className="size-4" aria-hidden="true" />
           </a>
-          <p className="mt-2 text-xs leading-relaxed text-ink/55">
+          <p className="mt-2 text-xs leading-relaxed text-ink/70">
             {t("feedbackNote")}
           </p>
         </article>

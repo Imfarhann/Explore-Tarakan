@@ -107,3 +107,15 @@ on public.itineraries
 for insert
 to anon, authenticated
 with check (true);
+
+-- Grants for Supabase API roles. RLS policies above still restrict row access.
+grant usage on schema public to anon, authenticated;
+
+grant select on table public.places to anon, authenticated;
+grant select on table public.articles to anon, authenticated;
+grant select, insert on table public.itineraries to anon, authenticated;
+
+grant all privileges on table public.places to service_role;
+grant all privileges on table public.articles to service_role;
+grant all privileges on table public.itineraries to service_role;
+

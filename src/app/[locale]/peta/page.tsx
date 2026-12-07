@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { MapExperience } from "@/components/map/map-experience";
 import { MapPageSkeleton } from "@/components/map/map-skeleton";
 import { getMapPlaces } from "@/lib/places";
+import { buildAlternates } from "@/lib/site";
 
 type MapPageProps = {
   params: Promise<{ locale: string }>;
@@ -18,6 +19,7 @@ export async function generateMetadata({
   return {
     title: t("title"),
     description: t("description"),
+    alternates: buildAlternates(locale, "/peta"),
     openGraph: {
       title: t("title"),
       description: t("description"),

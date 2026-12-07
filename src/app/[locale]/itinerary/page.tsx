@@ -8,6 +8,7 @@ import {
   hasItineraryParams,
   parseItinerarySearchParams,
 } from "@/lib/itinerary/url";
+import { buildAlternates } from "@/lib/site";
 
 type ItineraryPageProps = {
   params: Promise<{ locale: string }>;
@@ -26,6 +27,7 @@ export async function generateMetadata({
   return {
     title: t("title"),
     description: t("description"),
+    alternates: buildAlternates(locale, "/itinerary"),
     openGraph: {
       title: t("title"),
       description: t("description"),

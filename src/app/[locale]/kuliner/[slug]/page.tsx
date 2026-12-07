@@ -5,8 +5,10 @@ import { Suspense } from "react";
 import { FoodDetailView } from "@/components/food/food-detail";
 import { FoodDetailSkeleton } from "@/components/food/food-skeletons";
 import { Link } from "@/i18n/navigation";
+import { getUsableCoverImage } from "@/lib/images";
 import { pickLocalized } from "@/lib/localized";
 import { getFoodDetail } from "@/lib/places";
+import { buildAlternates } from "@/lib/site";
 
 type FoodDetailPageProps = {
   params: Promise<{ locale: string; slug: string }>;
@@ -26,6 +28,7 @@ export async function generateMetadata({
     return {
       title: t("meta.fallbackTitle"),
       description: t("meta.fallbackDescription"),
+      alternates: buildAlternates(locale, `/kuliner/${slug}`),
     };
   }
 
@@ -35,18 +38,22 @@ export async function generateMetadata({
     pickLocalized(place.summary_id, place.summary_en, locale) ||
     pickLocalized(place.description_id, place.description_en, locale) ||
     t("meta.fallbackDescription");
+  const coverImage = getUsableCoverImage(place.cover_image);
+  const openGraph: NonNullable<Metadata["openGraph"]> = {
+    title: name,
+    description,
+    type: "article",
+  };
+
+  if (coverImage) {
+    openGraph.images = [{ url: coverImage, alt: name }];
+  }
 
   return {
     title: name,
     description,
-    openGraph: {
-      title: name,
-      description,
-      type: "article",
-      images: place.cover_image
-        ? [{ url: place.cover_image, alt: name }]
-        : undefined,
-    },
+    alternates: buildAlternates(locale, `/kuliner/${slug}`),
+    openGraph,
   };
 }
 

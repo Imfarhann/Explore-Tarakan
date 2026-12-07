@@ -38,7 +38,7 @@ export function LocaleSwitcher({ className }: LocaleSwitcherProps) {
       >
         <Globe className="size-4 text-mangrove" aria-hidden="true" />
         <span>{locale}</span>
-        <ChevronDown className="size-3.5 text-ink/50" aria-hidden="true" />
+        <ChevronDown className="size-3.5 text-ink/70" aria-hidden="true" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-52">
         <DropdownMenuLabel>{t("label")}</DropdownMenuLabel>
