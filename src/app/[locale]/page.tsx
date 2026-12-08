@@ -80,7 +80,11 @@ export default async function HomePage({ params }: HomePageProps) {
                 className="absolute bottom-8 left-8 size-32 rounded-full bg-leaf/20"
               />
               <div className="relative">
-                <Mascot pose="beki-wave" size="lg" priority />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-0 left-1/2 h-3 w-3/5 -translate-x-1/2 rounded-[50%] bg-mangrove/25 blur-sm print:hidden sm:h-4"
+                />
+                <Mascot pose="beki-wave" size="xl" priority />
               </div>
             </div>
           </div>

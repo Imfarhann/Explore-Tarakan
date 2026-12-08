@@ -35,7 +35,7 @@ export const MASCOT_MANIFEST: Record<MascotPose, MascotAsset> = {
   "beki-lost": { extension: "svg" },
   "beki-chat": { extension: "svg" },
   "kiti-eat": { extension: "svg" },
-  "kiti-happy": { extension: "svg" },
+  "kiti-happy": { extension: "webp" },
 };
 
 export function getMascotExtension(pose: MascotPose): MascotAssetExtension {
