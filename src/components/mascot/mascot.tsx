@@ -2,7 +2,11 @@
 
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { getMascotSrc, type MascotPose } from "@/lib/mascot";
+import {
+  getMascotExtension,
+  getMascotSrc,
+  type MascotPose,
+} from "@/lib/mascot";
 import { cn } from "@/lib/utils";
 
 export type { MascotPose };
@@ -13,6 +17,17 @@ const SIZE_CLASSES: Record<MascotSize, string> = {
   sm: "size-24",
   md: "size-36",
   lg: "size-48 sm:size-56",
+};
+
+/**
+ * Render sizes matching SIZE_CLASSES at a 16px root font size:
+ * sm = 6rem (96px), md = 9rem (144px), lg = 12rem (192px) and 14rem (224px)
+ * from the `sm` breakpoint (640px) up.
+ */
+const SIZE_SIZES: Record<MascotSize, string> = {
+  sm: "96px",
+  md: "144px",
+  lg: "(min-width: 640px) 224px, 192px",
 };
 
 type MascotProps = {
@@ -29,6 +44,7 @@ export function Mascot({
   priority = false,
 }: MascotProps) {
   const t = useTranslations("Mascot");
+  const isSvg = getMascotExtension(pose) === "svg";
 
   return (
     <span
@@ -42,12 +58,13 @@ export function Mascot({
       <Image
         src={getMascotSrc(pose)}
         alt={t(pose)}
-        width={240}
-        height={240}
+        width={640}
+        height={640}
+        sizes={SIZE_SIZES[size]}
         priority={priority}
-        unoptimized
+        unoptimized={isSvg}
         draggable={false}
-        className="h-full w-full select-none"
+        className="h-full w-full select-none object-contain"
       />
     </span>
   );

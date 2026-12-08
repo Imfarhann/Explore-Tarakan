@@ -15,7 +15,7 @@ Panduan wisata mobile-first untuk Kota Tarakan, Kalimantan Utara. Aplikasi ini d
 - Generator itinerary: validasi input, penjadwalan deterministik berdasarkan `seed`, perhitungan jarak haversine, jam buka, dan peta ringkas.
 - Artikel sejarah & budaya dengan render Markdown, tanggal pembaruan, dan destinasi terkait.
 - Informasi praktis dan daftar penginapan ringan.
-- Maskot Beki & Kiti (SVG) dengan alt text dari katalog terjemahan.
+- Maskot Beki & Kiti dengan manifest per pose (`svg`/`webp`), placeholder SVG yang berfungsi, dan siap diganti aset WebP 640×640 satu per satu.
 - SEO: metadata per halaman, canonical + hreflang `id`/`en`, `sitemap.xml` (statis + data terbit per locale), `robots.txt`, dan Open Graph image default berbasis `next/og`.
 - Halaman 404 global untuk locale yang berlaku, lengkap dengan navbar, footer, maskot Beki, dan tautan kembali ke beranda.
 - Fallback gambar tempat berbasis CSS/SVG ketika `cover_image` kosong atau tidak tersedia, sehingga tidak ada permintaan ke file yang tidak ada.
@@ -144,7 +144,7 @@ Hanya baris dengan `is_published = true` yang tampil di situs dan masuk sitemap.
 explore-tarakan/
 ├─ messages/                 # Terjemahan id.json dan en.json (kunci harus sama)
 ├─ public/
-│  └─ mascot/                # SVGs Beki & Kiti
+│  └─ mascot/                # Aset maskot (placeholder SVG, siap diganti WebP)
 ├─ scripts/
 │  ├─ seed.mjs               # Seed Supabase
 │  ├─ xlsx-to-seed.mjs       # Konversi spreadsheet
@@ -181,7 +181,11 @@ explore-tarakan/
 
 ## Mengganti maskot dan logo
 
-- **Maskot:** ganti file SVG di `public/mascot/` dengan nama yang sama (`beki-wave.svg`, `kiti-happy.svg`, dan seterusnya). Pertahankan `viewBox="0 0 240 240"` agar tata letak tetap rapi. Pemetaan pose ada di `src/lib/mascot.ts`, dan alt text ada di namespace `Mascot` pada kedua file `messages/*.json`. Jika menambah pose baru, tambahkan juga di ketiga tempat tersebut.
+- **Maskot:** setiap pose punya entri di `MASCOT_MANIFEST` pada `src/lib/mascot.ts` yang menyatakan ekstensi asetnya saat ini (`svg` atau `webp`). Semua pose masih memakai placeholder SVG agar situs tetap berjalan. Untuk mengganti satu pose ke aset final:
+  1. Simpan file `<nama-pose>.webp` berukuran 640×640 px, latar transparan, tanpa bayangan lantai, di `public/mascot/`. Nama file harus sama dengan kode pose (mis. `beki-wave.webp`).
+  2. Ubah `extension` pose tersebut menjadi `"webp"` di `MASCOT_MANIFEST`; pose lain boleh tetap `"svg"`.
+  3. Jalankan `npm run test` untuk memastikan file yang dideklarasikan ada dan ukurannya dalam batas (SVG maksimal 30 KB, WebP maksimal 100 KB).
+  Alt text ada di namespace `Mascot` pada kedua file `messages/*.json`. Jika menambah pose baru, tambahkan juga di `MASCOT_POSES`/`MASCOT_MANIFEST` dan kedua file terjemahan.
 - **Logo:** komponen logo ada di `src/components/layout/brand.tsx` (saat ini ikon daun + teks "ExploreTarakan") dan dipakai navbar serta footer. Ganti isi komponen bila ingin logo gambar; pertahankan `aria-label` dari terjemahan `Nav.brand`.
 - **Favicon:** ganti `src/app/favicon.ico` secara langsung.
 - Jangan mengubah token warna/font di `src/app/globals.css` tanpa memperbarui panduan desain.

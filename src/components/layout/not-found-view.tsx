@@ -22,7 +22,7 @@ export function NotFoundView({
 }: NotFoundViewProps) {
   return (
     <section className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-4 py-20 text-center sm:px-6">
-      <Mascot pose="beki-lost" size="md" priority />
+      <Mascot pose="beki-lost" size="md" />
 
       <span className="mt-6 inline-flex items-center rounded-full border border-mangrove/15 bg-white/70 px-3 py-1.5 text-xs font-semibold tracking-wider text-mangrove uppercase">
         {badge}

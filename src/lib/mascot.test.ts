@@ -4,17 +4,26 @@ import { describe, expect, it } from "vitest";
 import {
   getMascotSrc,
   isMascotPose,
-  MASCOT_POSE_FILES,
+  MASCOT_MANIFEST,
   MASCOT_POSES,
+  type MascotAssetExtension,
 } from "./mascot";
 
+/** Maximum bytes allowed per shipped mascot asset, by extension. */
+const MAX_MASCOT_BYTES: Record<MascotAssetExtension, number> = {
+  svg: 30 * 1024,
+  webp: 100 * 1024,
+};
+
 describe("mascot pose mapping", () => {
-  it("maps all nine poses to their matching SVG file", () => {
+  it("maps every pose to the file declared in the manifest", () => {
     expect(MASCOT_POSES).toHaveLength(9);
 
     for (const pose of MASCOT_POSES) {
-      expect(getMascotSrc(pose)).toBe(`/mascot/${pose}.svg`);
-      expect(MASCOT_POSE_FILES[pose]).toBe(`/mascot/${pose}.svg`);
+      const { extension } = MASCOT_MANIFEST[pose];
+
+      expect(extension === "svg" || extension === "webp").toBe(true);
+      expect(getMascotSrc(pose)).toBe(`/mascot/${pose}.${extension}`);
     }
   });
 
@@ -41,12 +50,18 @@ describe("mascot pose mapping", () => {
     expect(isMascotPose("beki-unknown")).toBe(false);
   });
 
-  it("ships a file under 30 KB for every pose", () => {
+  it("ships the declared file for every pose within its size budget", () => {
     for (const pose of MASCOT_POSES) {
-      const filePath = join(process.cwd(), "public", "mascot", `${pose}.svg`);
+      const { extension } = MASCOT_MANIFEST[pose];
+      const fileName = `${pose}.${extension}`;
+      const filePath = join(process.cwd(), "public", "mascot", fileName);
+      const maxBytes = MAX_MASCOT_BYTES[extension];
 
-      expect(existsSync(filePath), `${pose}.svg should exist`).toBe(true);
-      expect(statSync(filePath).size).toBeLessThan(30 * 1024);
+      expect(existsSync(filePath), `${fileName} should exist`).toBe(true);
+      expect(
+        statSync(filePath).size,
+        `${fileName} should be <= ${maxBytes} bytes`,
+      ).toBeLessThanOrEqual(maxBytes);
     }
   });
 });
