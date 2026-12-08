@@ -105,7 +105,9 @@ Maskot utama **Beki, bekantan** (monyet hidung panjang khas mangrove Kalimantan)
 
 Nama "Beki" dan "Kiti" bersifat sementara dan boleh diganti.
 
-**Daftar pose (aset SVG)**
+**Gaya visual (diputuskan):** 3D stylized (kartun 3D yang ramah), dipilih dari beberapa gambar referensi buatan generator AI. Beki memakai topi safari, rompi safari, dan kamera di dada; Kiti memakai topi koki putih dan kain kuning berlambang sendok-garpu. Detail, daftar pose beserta statusnya, dan masalah yang harus diperbaiki (teks pada pakaian, model topi, bayangan lantai, landmark, warna logo) ada di dokumen *Brief Visual: Maskot Beki & Kiti*.
+
+**Daftar pose (aset WebP gaya 3D; placeholder SVG dipakai sementara)**
 
 | Kode | Karakter | Pose | Dipakai di |
 | --- | --- | --- | --- |
@@ -115,7 +117,7 @@ Nama "Beki" dan "Kiti" bersifat sementara dan boleh diganti.
 | beki-book | Beki | Memegang buku | Sejarah & budaya |
 | beki-think | Beki | Berpikir | Loading, form itinerary |
 | beki-lost | Beki | Bingung | Halaman 404, hasil kosong |
-| kiti-eat | Kiti | Memegang sendok/garpu | Header kuliner |
+| kiti-eat | Kiti | Membawa piring makanan atau tutup saji | Header kuliner |
 | kiti-happy | Kiti | Melompat senang | Slot makan di itinerary |
 
 **Penempatan & perilaku**
@@ -128,15 +130,15 @@ Nama "Beki" dan "Kiti" bersifat sementara dan boleh diganti.
 
 **Persyaratan teknis**
 
-- Aset berformat **SVG**, ringan (< 30 KB per file), disimpan di `public/mascot/`.
+- Aset final berformat **WebP transparan** 640×640 px bergaya 3D stylized (anggaran awal sekitar 100 KB per file, angka tebakan awal), disimpan di `public/mascot/`. Placeholder SVG (< 30 KB) dipakai sementara; kode memakai manifest per pose sehingga pose diganti satu per satu.
 - Komponen `<Mascot pose="beki-wave" size="md" />` yang bisa dipakai ulang, dengan `alt` text yang sesuai bahasa aktif.
 - Animasi hanya CSS ringan (mengambang pelan, berkedip) dan **dimatikan** bila pengguna memilih `prefers-reduced-motion`.
 - Teks speech bubble masuk file terjemahan (`messages/id.json`, `messages/en.json`).
 - Maskot tidak boleh menutupi konten utama atau tombol di layar 360px.
 
-**Kriteria penerimaan:** 8 pose tersedia dan konsisten secara gaya; maskot muncul di semua tempat yang tercantum; skor Lighthouse tetap >= 90; hasil gambar orisinal (digambar sendiri, oleh teman desainer, atau hasil AI yang digambar ulang), tanpa meniru karakter berhak cipta.
+**Kriteria penerimaan:** 9 pose tersedia (termasuk `beki-chat` yang belum dipasang) dan konsisten secara gaya; tidak ada huruf pada pakaian atau topi; latar transparan tanpa bayangan lantai; maskot muncul di semua tempat yang tercantum; skor Lighthouse tetap >= 90; hasil gambar orisinal (digambar sendiri, oleh teman desainer, atau hasil AI yang sudah dirapikan dan dicek syarat layanannya), tanpa meniru karakter berhak cipta.
 
-**Catatan untuk OpenCode:** kerjakan F9 setelah F1-F5 berjalan. Siapkan dulu komponen `<Mascot />` dengan placeholder SVG sederhana (lingkaran dengan label nama pose); aset gambar final diganti manual oleh pemilik proyek, jangan minta OpenCode menggambar karakternya.
+**Catatan untuk OpenCode:** aset final adalah WebP 640×640 transparan, bukan SVG. Kode memakai manifest per pose (`src/lib/mascot.ts`) yang bawaannya `svg`, sehingga pose bisa diganti satu per satu dengan menaruh file `.webp` lalu mengubah manifest. Komponen `<Mascot />` memakai `next/image`, dan `priority` hanya untuk maskot hero. Aset gambar tetap diganti manual oleh pemilik proyek; jangan minta OpenCode menggambar karakternya.
 
 ## 5. Model Data (Supabase / PostgreSQL)
 
@@ -266,7 +268,7 @@ explore-tarakan/
     id.json
     en.json
   public/
-    mascot/             (SVG Beki & Kiti)
+    mascot/             (WebP 3D Beki & Kiti; placeholder SVG sementara)
     places/             (foto lokal jika tidak di Supabase Storage)
   supabase/
     schema.sql          (tabel + RLS)
@@ -482,7 +484,7 @@ Aturan: kontras teks terhadap latar minimal rasio 4,5:1; tombol minimal 44 px ti
 - Tile publik OpenStreetMap cukup untuk trafik ringan (portofolio dan uji coba); bila trafik membesar, pindah ke penyedia tile lain.
 - Foto: pakai foto sendiri atau berlisensi bebas, cantumkan kredit; jangan mengambil foto dari Google, Instagram, atau TikTok tanpa izin.
 - Konten artikel sejarah ditulis dengan kata-kata sendiri dan mencantumkan sumber.
-- Maskot Beki dan Kiti harus orisinal (jangan meniru karakter berhak cipta).
+- Maskot Beki dan Kiti harus orisinal (jangan meniru karakter berhak cipta). Bila memakai generator gambar AI, baca syarat layanannya, simpan prompt dan riwayat pembuatan, dan pastikan hasilnya tidak mirip karakter lain.
 - Jangan memakai logo atau merek tempat usaha selain untuk menyebut nama, dan minta izin bila memuat foto menu atau interior secara menonjol.
 
 ## 20. Checklist Persiapan Pemilik Proyek
@@ -498,7 +500,7 @@ Hal-hal berikut harus disiapkan manusia, bukan OpenCode:
 - [ ] Jam buka dan harga tiket diverifikasi (telepon, kunjungan, atau sumber resmi) dengan tanggal pembaruan.
 - [ ] Foto asli minimal 1 per destinasi (sebaiknya 3).
 - [ ] 5 artikel sejarah dan budaya beserta sumbernya.
-- [ ] Aset maskot Beki dan Kiti (8 pose SVG) atau rencana pembuatannya.
+- [ ] Aset maskot Beki dan Kiti (9 pose WebP gaya 3D, lihat Brief Visual) atau rencana pembuatannya.
 - [ ] Keputusan nama final maskot dan nama domain (opsional).
 - [ ] Terjemahan bahasa Inggris (bisa dibantu AI, lalu dicek manual).
 - [ ] 5-10 orang penguji untuk uji coba itinerary.
