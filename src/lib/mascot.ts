@@ -27,7 +27,7 @@ export type MascotAsset = {
  * transparent background, no floor shadow) and change its entry to `webp`.
  */
 export const MASCOT_MANIFEST: Record<MascotPose, MascotAsset> = {
-  "beki-wave": { extension: "svg" },
+  "beki-wave": { extension: "webp" },
   "beki-point": { extension: "svg" },
   "beki-camera": { extension: "svg" },
   "beki-book": { extension: "svg" },
