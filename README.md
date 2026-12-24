@@ -15,22 +15,21 @@ Panduan wisata mobile-first untuk Kota Tarakan, Kalimantan Utara. Aplikasi ini d
 - Generator itinerary: validasi input, penjadwalan deterministik berdasarkan `seed`, perhitungan jarak haversine, jam buka, dan peta ringkas.
 - Artikel sejarah & budaya dengan render Markdown, tanggal pembaruan, dan destinasi terkait.
 - Informasi praktis dan daftar penginapan ringan.
-- Maskot Beki & Kiti dengan manifest per pose (`svg`/`webp`), placeholder SVG yang berfungsi, dan siap diganti aset WebP 640×640 satu per satu.
+- Maskot Beki & Kiti dengan manifest per pose (`src/lib/mascot.ts`); kesembilan pose memakai aset WebP final 640×640 di `public/mascot/` (placeholder SVG tetap disimpan sebagai cadangan) dan komponen `<Mascot />` dipakai di beranda, halaman fitur, itinerary, 404, `/tentang`, serta `/peta`.
+- Logo dan favicon memakai simbol ExploreTarakan (draf raster): `public/brand/logo-mark.webp` di navbar/footer, `public/brand/logo-seal.webp` di `/tentang`, serta `src/app/favicon.ico`, `src/app/icon.png`, dan `src/app/apple-icon.png`.
 - SEO: metadata per halaman, canonical + hreflang `id`/`en`, `sitemap.xml` (statis + data terbit per locale), `robots.txt`, dan Open Graph image default berbasis `next/og`.
 - Halaman 404 global untuk locale yang berlaku, lengkap dengan navbar, footer, maskot Beki, dan tautan kembali ke beranda.
 - Fallback gambar tempat berbasis CSS/SVG ketika `cover_image` kosong atau tidak tersedia, sehingga tidak ada permintaan ke file yang tidak ada.
-- Unit test untuk logika itinerary, URL, maskot, dan sinkronisasi kunci terjemahan.
+- Unit test untuk logika itinerary, URL, manifest maskot WebP, dan sinkronisasi kunci terjemahan.
 
 **Masih menunggu konten atau aset**
 
-- Data destinasi, kuliner, dan penginapan asli (saat ini `supabase/seed.json` berisi contoh, sebagian `is_published = false`).
-- Artikel sejarah & budaya asli di `supabase/articles.seed.json`.
-- Teks proyek dan asal-usul maskot di namespace `About` pada `messages/id.json` dan `messages/en.json`.
-- Seluruh isi `[ISI: ...]` / `[FILL IN: ...]` di `src/content/practical-info.ts`.
-- Foto sampul dan galeri asli (lihat bagian [Gambar tempat](#gambar-tempat)).
-- Aset maskot dan logo final (SVG saat ini adalah placeholder yang berfungsi).
-- Tautan formulir umpan balik dan kanal kontak resmi.
+- Konten asli: data destinasi, kuliner, dan penginapan (saat ini `supabase/seed.json` berisi contoh, sebagian `is_published = false`), artikel sejarah & budaya di `supabase/articles.seed.json`, teks proyek dan asal-usul maskot di namespace `About`, seluruh isi `[ISI: ...]` / `[FILL IN: ...]` di `src/content/practical-info.ts`, serta foto sampul dan galeri asli (lihat bagian [Gambar tempat](#gambar-tempat)).
+- Tautan formulir umpan balik (`NEXT_PUBLIC_FEEDBACK_URL`) dan kanal kontak resmi.
 - Verifikasi lapangan untuk jam buka, harga, alamat, dan koordinat.
+- Logo vektor final untuk menggantikan draf raster simbol ExploreTarakan (logo, favicon, dan ikon aplikasi).
+- Uji pengguna dan audit Lighthouse di perangkat nyata.
+- Deploy produksi ke Vercel beserta pengisian environment variables.
 
 ## Tech stack
 
@@ -74,6 +73,7 @@ Salin `.env.example` menjadi `.env.local`, lalu isi nilainya:
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Kunci anon untuk membaca data | Aman untuk publik karena dibatasi RLS. |
 | `SUPABASE_SERVICE_ROLE_KEY` | Kunci service role untuk skrip seed | **Rahasia.** Hanya untuk server/skrip lokal. Jangan pernah memakai di komponen klien atau meng-commit-nya. |
 | `NEXT_PUBLIC_SITE_URL` | Basis URL publik untuk canonical, sitemap, dan Open Graph | Lokal: `http://localhost:3000`. Produksi: domain Vercel Anda. |
+| `NEXT_PUBLIC_FEEDBACK_URL` | Tautan formulir umpan balik untuk tombol di `/tentang` | Aman untuk publik (hanya URL). Jika kosong, tombol disembunyikan dan teks placeholder tetap tampil. |
 
 > **Peringatan:** `.env.local` sudah masuk `.gitignore`. Jangan pernah meng-commit kunci secret. Jika `SUPABASE_SERVICE_ROLE_KEY` bocor, segera rotasi di dashboard Supabase.
 
@@ -144,7 +144,8 @@ Hanya baris dengan `is_published = true` yang tampil di situs dan masuk sitemap.
 explore-tarakan/
 ├─ messages/                 # Terjemahan id.json dan en.json (kunci harus sama)
 ├─ public/
-│  └─ mascot/                # Aset maskot (placeholder SVG, siap diganti WebP)
+│  ├─ brand/                  # Logo dan segel raster draf
+│  └─ mascot/                 # 9 pose WebP final + placeholder SVG cadangan
 ├─ scripts/
 │  ├─ seed.mjs               # Seed Supabase
 │  ├─ xlsx-to-seed.mjs       # Konversi spreadsheet
@@ -181,13 +182,12 @@ explore-tarakan/
 
 ## Mengganti maskot dan logo
 
-- **Maskot:** setiap pose punya entri di `MASCOT_MANIFEST` pada `src/lib/mascot.ts` yang menyatakan ekstensi asetnya saat ini (`svg` atau `webp`). Semua pose masih memakai placeholder SVG agar situs tetap berjalan. Untuk mengganti satu pose ke aset final:
+- **Maskot:** kesembilan pose saat ini aktif memakai aset WebP final 640×640 di `public/mascot/` melalui `MASCOT_MANIFEST` di `src/lib/mascot.ts`. File SVG placeholder tetap disimpan di folder yang sama sebagai cadangan, dan entri pose dapat diubah ke `"svg"` bila perlu. Untuk mengganti aset satu pose:
   1. Simpan file `<nama-pose>.webp` berukuran 640×640 px, latar transparan, tanpa bayangan lantai, di `public/mascot/`. Nama file harus sama dengan kode pose (mis. `beki-wave.webp`).
-  2. Ubah `extension` pose tersebut menjadi `"webp"` di `MASCOT_MANIFEST`; pose lain boleh tetap `"svg"`.
-  3. Jalankan `npm run test` untuk memastikan file yang dideklarasikan ada dan ukurannya dalam batas (SVG maksimal 30 KB, WebP maksimal 100 KB).
-  Alt text ada di namespace `Mascot` pada kedua file `messages/*.json`. Jika menambah pose baru, tambahkan juga di `MASCOT_POSES`/`MASCOT_MANIFEST` dan kedua file terjemahan.
-- **Logo:** komponen logo ada di `src/components/layout/brand.tsx` (saat ini ikon daun + teks "ExploreTarakan") dan dipakai navbar serta footer. Ganti isi komponen bila ingin logo gambar; pertahankan `aria-label` dari terjemahan `Nav.brand`.
-- **Favicon:** ganti `src/app/favicon.ico` secara langsung.
+  2. Pastikan entri pose tersebut di `MASCOT_MANIFEST` bernilai `{ extension: "webp" }`.
+  3. Jalankan `npm run test`. Tes memastikan semua pose memakai `"webp"`, setiap file `.webp` yang namanya cocok dengan pose terdaftar di manifest, file yang dideklarasikan ada, dan ukurannya dalam batas (WebP maksimal 100 KB, SVG cadangan maksimal 30 KB).
+  Alt text ada di namespace `Mascot` pada kedua file `messages/*.json`. Jika menambah pose baru, tambahkan juga di `MASCOT_POSES`/`MASCOT_MANIFEST`, kedua file terjemahan, dan folder `public/mascot/`.
+- **Logo dan favicon:** logo saat ini memakai simbol ExploreTarakan berupa draf raster. `src/components/layout/brand.tsx` menampilkan `/brand/logo-mark.webp` di navbar dan footer, `/tentang` menampilkan `/brand/logo-seal.webp`, sedangkan favicon dan ikon aplikasi memakai `src/app/favicon.ico`, `src/app/icon.png`, dan `src/app/apple-icon.png`. Ganti file-file tersebut dengan logo vektor final saat tersedia, lalu regenerasi ukuran favicon/ikon; pertahankan `aria-label` dari terjemahan `Nav.brand` dan alt logo di `About.sealAlt`.
 - Jangan mengubah token warna/font di `src/app/globals.css` tanpa memperbarui panduan desain.
 
 ## Gambar tempat
@@ -209,7 +209,7 @@ Cari penanda `[ISI: ...]` dan `[FILL IN: ...]`, lalu ganti dengan konten terveri
 | `supabase/seed.json` | Data contoh tempat; ganti dengan data asli dan atur `is_published` |
 | `supabase/articles.seed.json` | Data contoh artikel; ganti dengan artikel asli |
 | `public/places/` atau Supabase Storage | File gambar sampul dan galeri |
-| `.env.local` / Vercel | `NEXT_PUBLIC_SITE_URL` dengan domain produksi |
+| `.env.local` / Vercel | `NEXT_PUBLIC_SITE_URL` dengan domain produksi dan `NEXT_PUBLIC_FEEDBACK_URL` dengan tautan formulir umpan balik |
 
 Jangan mengarang fakta tentang Tarakan atau tempat mana pun. Setiap klaim (jam buka, harga, alamat, koordinat, kontak) harus diverifikasi dan dicantumkan sumbernya.
 
@@ -242,6 +242,7 @@ Untuk uji manual, periksa tampilan pada lebar 360 px dan 390 px. Lighthouse mobi
    - `NEXT_PUBLIC_SUPABASE_URL`
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
    - `NEXT_PUBLIC_SITE_URL` (domain produksi, mis. `https://explore-tarakan.vercel.app`)
+   - `NEXT_PUBLIC_FEEDBACK_URL` (tautan formulir umpan balik; boleh dikosongkan untuk menyembunyikan tombol)
    - `SUPABASE_SERVICE_ROLE_KEY` hanya jika Anda menjalankan seed otomatis di CI. Untuk aplikasi runtime, service role tidak diperlukan; simpan kunci ini di mesin lokal.
 7. Deploy. Setelah domain final diketahui, perbarui `NEXT_PUBLIC_SITE_URL` lalu redeploy agar canonical, sitemap, dan Open Graph memakai URL yang benar.
 8. Verifikasi `/sitemap.xml` dan `/robots.txt` di domain produksi.

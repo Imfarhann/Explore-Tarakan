@@ -1,4 +1,4 @@
-import { existsSync, statSync } from "node:fs";
+import { existsSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -8,6 +8,8 @@ import {
   MASCOT_POSES,
   type MascotAssetExtension,
 } from "./mascot";
+
+const MASCOT_DIR = join(process.cwd(), "public", "mascot");
 
 /** Maximum bytes allowed per shipped mascot asset, by extension. */
 const MAX_MASCOT_BYTES: Record<MascotAssetExtension, number> = {
@@ -24,6 +26,28 @@ describe("mascot pose mapping", () => {
 
       expect(extension === "svg" || extension === "webp").toBe(true);
       expect(getMascotSrc(pose)).toBe(`/mascot/${pose}.${extension}`);
+    }
+  });
+
+  it("uses webp for every pose in the manifest", () => {
+    for (const pose of MASCOT_POSES) {
+      expect(
+        MASCOT_MANIFEST[pose].extension,
+        `${pose} should use its webp asset`,
+      ).toBe("webp");
+    }
+  });
+
+  it("matches every pose-named webp file in public/mascot", () => {
+    const poseWebpFiles = readdirSync(MASCOT_DIR)
+      .filter((file) => file.toLowerCase().endsWith(".webp"))
+      .map((file) => file.slice(0, -".webp".length))
+      .filter((name) => isMascotPose(name));
+
+    expect(poseWebpFiles.sort()).toEqual([...MASCOT_POSES].sort());
+
+    for (const pose of poseWebpFiles) {
+      expect(getMascotSrc(pose)).toBe(`/mascot/${pose}.webp`);
     }
   });
 
@@ -54,7 +78,7 @@ describe("mascot pose mapping", () => {
     for (const pose of MASCOT_POSES) {
       const { extension } = MASCOT_MANIFEST[pose];
       const fileName = `${pose}.${extension}`;
-      const filePath = join(process.cwd(), "public", "mascot", fileName);
+      const filePath = join(MASCOT_DIR, fileName);
       const maxBytes = MAX_MASCOT_BYTES[extension];
 
       expect(existsSync(filePath), `${fileName} should exist`).toBe(true);

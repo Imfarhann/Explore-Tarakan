@@ -1,5 +1,5 @@
-import { Leaf } from "lucide-react";
 import NextLink from "next/link";
+import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
@@ -16,11 +16,19 @@ export function Brand({ className, tone = "dark", label, href }: BrandProps) {
     <>
       <span
         className={cn(
-          "grid size-9 shrink-0 place-items-center rounded-full",
-          tone === "dark" ? "bg-mangrove text-cream" : "bg-cream/15 text-cream",
+          "relative grid size-10 shrink-0 place-items-center overflow-hidden rounded-full",
+          tone === "dark"
+            ? "bg-cream ring-1 ring-mangrove/10"
+            : "bg-cream ring-2 ring-cream/40",
         )}
       >
-        <Leaf className="size-5" aria-hidden="true" />
+        <Image
+          src="/brand/logo-mark.webp"
+          alt=""
+          width={256}
+          height={256}
+          className="size-full object-cover"
+        />
       </span>
       <span
         className={cn(

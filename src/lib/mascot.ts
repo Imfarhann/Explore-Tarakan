@@ -22,19 +22,19 @@ export type MascotAsset = {
 /**
  * Per-pose asset manifest.
  *
- * Every pose defaults to the placeholder SVG so the site keeps working.
- * To upgrade a single pose, place `public/mascot/<pose>.webp` (640x640,
- * transparent background, no floor shadow) and change its entry to `webp`.
+ * All nine poses ship as final WebP assets in `public/mascot/`. The
+ * placeholder SVGs remain in that folder as a fallback; to use one for a pose,
+ * change its entry back to `"svg"`.
  */
 export const MASCOT_MANIFEST: Record<MascotPose, MascotAsset> = {
   "beki-wave": { extension: "webp" },
-  "beki-point": { extension: "svg" },
-  "beki-camera": { extension: "svg" },
-  "beki-book": { extension: "svg" },
-  "beki-think": { extension: "svg" },
-  "beki-lost": { extension: "svg" },
-  "beki-chat": { extension: "svg" },
-  "kiti-eat": { extension: "svg" },
+  "beki-point": { extension: "webp" },
+  "beki-camera": { extension: "webp" },
+  "beki-book": { extension: "webp" },
+  "beki-think": { extension: "webp" },
+  "beki-lost": { extension: "webp" },
+  "beki-chat": { extension: "webp" },
+  "kiti-eat": { extension: "webp" },
   "kiti-happy": { extension: "webp" },
 };
 

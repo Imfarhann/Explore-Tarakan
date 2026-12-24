@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useMemo, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
+import { Mascot } from "@/components/mascot/mascot";
 import { isMapCategory, mapCategoryOrder } from "@/lib/categories";
 import type { MapPlace } from "@/types/place";
 import { MapSkeleton } from "./map-skeleton";
@@ -67,8 +68,8 @@ export function MapExperience({ places, locale }: MapExperienceProps) {
   return (
     <div className="flex h-[calc(100svh-4rem)] min-h-[540px] flex-col">
       <div className="border-b border-mangrove/10 bg-cream px-4 py-3 sm:px-6">
-        <div className="flex flex-wrap items-end justify-between gap-2">
-          <div>
+        <div className="flex items-start gap-3">
+          <div className="min-w-0 flex-1">
             <h1 className="font-heading text-xl font-bold text-ink sm:text-2xl">
               {t("title")}
             </h1>
@@ -77,13 +78,15 @@ export function MapExperience({ places, locale }: MapExperienceProps) {
             </p>
           </div>
 
-          <p
-            aria-live="polite"
-            className="text-xs font-medium text-ink/70"
-          >
-            {t("resultsCount", { count: filteredPlaces.length })}
-          </p>
+          <Mascot pose="beki-point" size="sm" />
         </div>
+
+        <p
+          aria-live="polite"
+          className="mt-1 text-xs font-medium text-ink/70"
+        >
+          {t("resultsCount", { count: filteredPlaces.length })}
+        </p>
 
         {hasPlaces ? (
           <nav
