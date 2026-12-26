@@ -51,6 +51,11 @@ describe("message catalogs", () => {
     expect(enKeys).toEqual(idKeys);
   });
 
+  it("has retired the unused Placeholder namespace", () => {
+    expect(id).not.toHaveProperty("Placeholder");
+    expect(en).not.toHaveProperty("Placeholder");
+  });
+
   it("does not contain empty or whitespace-only strings", () => {
     for (const [locale, messages] of [
       ["id", id],

@@ -8,9 +8,16 @@ type BrandProps = {
   tone?: "dark" | "light";
   label: string;
   href?: string;
+  priority?: boolean;
 };
 
-export function Brand({ className, tone = "dark", label, href }: BrandProps) {
+export function Brand({
+  className,
+  tone = "dark",
+  label,
+  href,
+  priority = false,
+}: BrandProps) {
   const classes = cn("inline-flex min-w-0 items-center gap-2", className);
   const content = (
     <>
@@ -27,6 +34,7 @@ export function Brand({ className, tone = "dark", label, href }: BrandProps) {
           alt=""
           width={256}
           height={256}
+          priority={priority}
           className="size-full object-cover"
         />
       </span>

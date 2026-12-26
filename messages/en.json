@@ -82,11 +82,6 @@
       "loading": "Loading picks for you"
     }
   },
-  "Placeholder": {
-    "badge": "Stage 1",
-    "description": "This page is still in progress and will be built in the next stage.",
-    "backHome": "Back to home"
-  },
   "Common": {
     "unverified": "Not verified yet",
     "closed": "Closed",

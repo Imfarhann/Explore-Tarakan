@@ -68,7 +68,7 @@ export default async function LocaleLayout({
       className={`${inter.variable} ${poppins.variable} h-full antialiased`}
     >
       <body className="flex min-h-svh flex-col bg-background font-sans text-foreground">
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider messages={messages} timeZone="Asia/Makassar">
           <Suspense fallback={<NavbarFallback />}>
             <Navbar />
           </Suspense>

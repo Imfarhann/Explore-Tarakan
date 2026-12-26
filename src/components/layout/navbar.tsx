@@ -22,7 +22,7 @@ export function NavbarFallback({ brandLabel = "ExploreTarakan" }: { brandLabel?:
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border/70 bg-cream/90 backdrop-blur supports-[backdrop-filter]:bg-cream/80">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-        <Brand label={brandLabel} />
+        <Brand label={brandLabel} priority />
         <span
           aria-hidden="true"
           className="h-8 w-24 rounded-full bg-mangrove/10"
@@ -51,7 +51,7 @@ export function Navbar() {
       </a>
 
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-        <Brand label={t("brand")} />
+        <Brand label={t("brand")} priority />
 
         <nav
           aria-label={t("primaryLabel")}

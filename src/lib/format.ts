@@ -24,5 +24,6 @@ export function formatDate(value: string, locale: string): string {
     day: "numeric",
     month: "long",
     year: "numeric",
+    timeZone: "Asia/Makassar",
   }).format(date);
 }

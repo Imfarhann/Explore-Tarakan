@@ -56,7 +56,7 @@ function formatDayDate(date: string, locale: string): string {
     day: "numeric",
     month: "long",
     year: "numeric",
-    timeZone: "UTC",
+    timeZone: "Asia/Makassar",
   }).format(new Date(Date.UTC(year, month - 1, day)));
 }
 

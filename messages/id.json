@@ -82,11 +82,6 @@
       "loading": "Memuat pilihan untukmu"
     }
   },
-  "Placeholder": {
-    "badge": "Tahap 1",
-    "description": "Halaman ini masih dalam pengerjaan dan akan dibangun pada tahap berikutnya.",
-    "backHome": "Kembali ke beranda"
-  },
   "Common": {
     "unverified": "Belum terverifikasi",
     "closed": "Tutup",
